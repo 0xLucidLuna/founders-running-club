@@ -219,11 +219,32 @@
   .contact-aside p{color:var(--ink-dim);margin-bottom:16px;font-size:.98rem;}
   .contact-aside a{color:var(--ink);border-bottom:1px solid var(--line);}
 
+  /* pitch night announcement */
+  .announce{display:block;background:var(--ink);color:#080808;font-size:.84rem;font-weight:500;text-align:center;padding:9px 18px;line-height:1.4;}
+  .announce b{font-weight:700;}
+  .announce .go{font-weight:700;white-space:nowrap;border-bottom:1px solid rgba(8,8,8,.4);margin-left:6px;}
+  .announce:hover .go{border-color:#080808;}
+  .pn{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;}
+  .pn .sec-head{margin-bottom:30px;}
+  .pn-card{border:1px solid var(--line);border-radius:18px;padding:30px;background:var(--bg-soft);}
+  .pn-row{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-soft);}
+  .pn-row:first-child{padding-top:0;}
+  .pn-row:last-child{border-bottom:none;padding-bottom:0;}
+  .pn-row .k{flex:0 0 96px;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);padding-top:3px;}
+  .pn-row .v{color:var(--ink);font-size:.96rem;}
+  .pn-row .v span{display:block;color:var(--ink-dim);font-size:.9rem;}
+  @media(max-width:860px){.pn{grid-template-columns:1fr;gap:8px;}}
+  @media(max-width:520px){.pn-row{flex-direction:column;gap:4px;}.pn-row .k{flex:none;}}
+
 </style>
 </head>
 <body>
 
 <!-- ============ NAV ============ -->
+<a class="announce" href="/pitch-night/">
+  <b>Austin Founder Pitch Night</b> with Gevity, Wed Jan 27. Applications close Jan 15.<span class="go">Apply to pitch →</span>
+</a>
+
 <header class="nav">
   <div class="wrap nav-inner">
     <a href="#top" class="brand">
@@ -259,6 +280,31 @@
   </div>
 </section>
 
+
+<!-- ============ PITCH NIGHT ============ -->
+<section class="block" id="pitch-night">
+  <div class="wrap pn">
+    <div>
+      <div class="sec-head">
+        <div class="eyebrow">New · Co-hosted by FRC Austin and Gevity</div>
+        <h2>Austin Founder Pitch Night.</h2>
+        <p>A select group of Austin founders pitch to a panel of investors and exited founders, and get real feedback on the spot. Bootstrapped and venture-backed companies are both welcome, and you don't need to be raising to apply.</p>
+        <p>Not pitching? Come for the room: founders, angels, VCs and operators from across Austin, plus food and drinks.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="/pitch-night/">Apply to pitch →</a>
+        <a class="btn ghost" href="https://luma.com/gevity-nsrp" target="_blank" rel="noopener">RSVP to attend</a>
+      </div>
+    </div>
+    <div class="pn-card">
+      <div class="pn-row"><div class="k">When</div><div class="v">Wednesday, January 27<span>5:30 to 8:30 PM</span></div></div>
+      <div class="pn-row"><div class="k">Where</div><div class="v">Gevity<span>104 E Highland Mall Blvd, Austin</span></div></div>
+      <div class="pn-row"><div class="k">Format</div><div class="v">3 minutes to pitch<span>then 3 minutes of feedback from the judges</span></div></div>
+      <div class="pn-row"><div class="k">Judges</div><div class="v">Oksana Malysheva, Sputnik ATX<span>Sergei Rudakov · Connor Tomkies</span></div></div>
+      <div class="pn-row"><div class="k">Apply by</div><div class="v">Friday, January 15<span>Every applicant hears from us on January 21</span></div></div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ GALLERY ============ -->
 <section class="block">
