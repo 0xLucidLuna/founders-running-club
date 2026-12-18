@@ -496,6 +496,7 @@
               <div class="field"><label for="solution">How does your product solve it?</label><textarea id="solution" name="solution" data-maxwords="75" data-req-when-shown></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
               <div class="field"><label for="traction">What traction do you have so far?</label><p class="help">Customers, pilots, waitlist, revenue: whatever shows people want it.</p><textarea id="traction" name="traction" data-maxwords="75" data-req-when-shown></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
             </div>
+            <div class="field"><label for="supporting_links">Supporting links <span class="opt">Optional</span></label><p class="help">Anything else the judges should see: a product demo, press, app store page. One link per line.</p><textarea id="supporting_links" name="supporting_links" rows="2" placeholder="https://"></textarea></div>
           </fieldset>
 
           <!-- STEP 3 -->
@@ -862,7 +863,7 @@
         company: d.company, website: d.website, one_liner: d.one_liner, category: d.category, stage: d.stage,
         monthly_revenue: d.monthly_revenue, total_raised: d.total_raised, raising_now: d.raising_now,
         deck_mode: d.deck_mode, deck_path: deckPath, deck_url: d.deck_url,
-        problem: d.problem, solution: d.solution, traction: d.traction, 
+        problem: d.problem, solution: d.solution, traction: d.traction, supporting_links: d.supporting_links,
         feedback_wanted: d.feedback_wanted || [], biggest_question: d.biggest_question, judge_conflicts: d.judge_conflicts,
         wants_intros: d.wants_intros, heard_from: d.heard_from, accessibility: d.accessibility,
         consents
