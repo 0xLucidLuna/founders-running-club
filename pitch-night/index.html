@@ -32,6 +32,7 @@
     --body:'Hanken Grotesk', sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
+  [hidden]{display:none !important;}
   html{scroll-behavior:smooth;}
   body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
   body::before{
@@ -52,7 +53,7 @@
   .nav-links{display:flex;align-items:center;gap:30px;}
   .nav-links a{font-size:.86rem;color:var(--ink-dim);transition:color .2s;}
   .nav-links a:hover{color:var(--ink);}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--body);font-weight:600;font-size:.9rem;padding:11px 20px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#080808;cursor:pointer;transition:transform .2s, opacity .2s;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--body);font-weight:600;font-size:.9rem;padding:11px 20px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#080808;cursor:pointer;white-space:nowrap;transition:transform .2s, opacity .2s;}
   .btn:hover{transform:translateY(-1px);opacity:.88;}
   .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);}
   .btn.ghost:hover{border-color:var(--ink);}
@@ -82,7 +83,7 @@
   .stat:first-child{border-left:none;}
   .stat .num{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,2.4vw,2rem);letter-spacing:-.02em;}
   .stat .lab{font-size:.76rem;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;margin-top:6px;}
-  @media(max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr);}.stat:nth-child(3){border-left:none;}.stat:nth-child(n+3){border-top:1px solid var(--line-soft);}}
+  @media(max-width:720px){.stat{padding:24px 18px;}.stat .num{font-size:1.15rem;white-space:nowrap;}.stats-grid{grid-template-columns:repeat(2,1fr);}.stat:nth-child(3){border-left:none;}.stat:nth-child(n+3){border-top:1px solid var(--line-soft);}}
 
   /* sections */
   section.block{padding:96px 0;border-bottom:1px solid var(--line-soft);}
@@ -132,7 +133,7 @@
   .rail li.current{color:var(--ink);background:var(--bg-soft);}
   .rail li.current .n{background:var(--ink);border-color:var(--ink);color:#080808;}
   .rail .meta{margin-top:22px;font-size:.86rem;color:var(--ink-faint);line-height:1.6;}
-  @media(max-width:900px){.rail ol{flex-direction:row;overflow-x:auto;gap:6px;}.rail li{flex:none;padding:8px 10px;}.rail li .lbl{display:none;}.rail li.current .lbl{display:inline;}}
+  @media(max-width:900px){.rail ol{flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:none;}.rail ol::-webkit-scrollbar{display:none;}.rail li{flex:none;padding:8px 10px;}.rail li .lbl{display:none;}.rail li.current .lbl{display:inline;}}
 
   .progress{height:3px;background:var(--line-soft);border-radius:99px;overflow:hidden;margin-bottom:34px;}
   .progress span{display:block;height:100%;background:var(--ink);width:20%;transition:width .3s ease;}
@@ -150,14 +151,14 @@
   .field > label, .field > .legend{display:block;font-weight:600;font-size:.95rem;margin-bottom:8px;color:var(--ink);}
   .opt{font-weight:500;color:var(--ink-faint);font-size:.82rem;margin-left:6px;}
   .help{font-size:.85rem;color:var(--ink-faint);margin:-2px 0 10px;}
-  input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],input[type=month],select,textarea{
+  input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea{
     width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg-field);
     border:1px solid var(--line);border-radius:12px;padding:13px 15px;transition:border-color .15s;
   }
   input::placeholder,textarea::placeholder{color:var(--ink-faint);}
   input:hover,select:hover,textarea:hover{border-color:var(--line-strong);}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);}
-  input[type=month]{color-scheme:dark;}
+  .pair{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;}
   select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239a9892' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;}
   select option{background:#101010;}
   textarea{min-height:120px;resize:vertical;line-height:1.5;}
@@ -177,9 +178,16 @@
   .choice input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px;}
   .choices.stack .choice span{width:100%;}
 
-  .consent{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-soft);cursor:pointer;color:var(--ink-dim);font-size:.95rem;}
-  .consent:last-of-type{border-bottom:none;}
-  .consent input{margin-top:4px;width:18px;height:18px;accent-color:#f4f3f1;flex:none;}
+  .field > label.consent{display:flex;gap:14px;align-items:flex-start;padding:14px 0;margin:0;border-bottom:1px solid var(--line-soft);cursor:pointer;color:var(--ink-dim);font-size:.95rem;font-weight:400;line-height:1.45;}
+  .field > label.consent:last-of-type{border-bottom:none;}
+  .consent:hover{color:var(--ink);}
+  .consent input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin-top:1px;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--bg-field);cursor:pointer;display:grid;place-items:center;transition:all .15s;}
+  .consent input::after{content:"";width:5px;height:10px;border:solid #080808;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0;}
+  .consent input:checked{background:var(--ink);border-color:var(--ink);}
+  .consent input:checked::after{opacity:1;}
+  .consent input:checked + span{color:var(--ink);}
+  .consent input:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .field.invalid .consent input:not(:checked){border-color:var(--error);}
 
   .file{border:1px dashed var(--line-strong);border-radius:14px;padding:22px;text-align:center;color:var(--ink-dim);font-size:.94rem;cursor:pointer;transition:border-color .15s, background .15s;display:block;}
   .file:hover,.file.drag{border-color:var(--ink);background:var(--bg-soft);}
@@ -196,7 +204,9 @@
   .group-title{font-family:var(--display);font-weight:700;font-size:1.1rem;margin:14px 0 18px;padding-top:22px;border-top:1px solid var(--line-soft);}
 
   .form-nav{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line-soft);}
-  .saved{font-size:.82rem;color:var(--ink-faint);}
+  .saved{font-size:.82rem;color:var(--ink-faint);text-align:center;}
+  #next,#submit{margin-left:auto;}
+  @media(max-width:480px){.form-nav{flex-wrap:wrap;}.saved{order:3;width:100%;}}
   .form-error{display:none;margin-top:18px;border:1px solid var(--error);border-radius:12px;padding:14px 16px;color:var(--ink);font-size:.94rem;}
   .form-error.show{display:block;}
   .form-error a{border-bottom:1px solid var(--line-strong);}
@@ -466,7 +476,7 @@
                 </select>
                 <div class="err">Choose your stage.</div>
               </div>
-              <div class="field"><label for="founded">When did you start?</label><input id="founded" name="founded" type="month" required><div class="err">Choose the month you started.</div></div>
+              <div class="field"><div class="legend" id="lg-founded">When did you start?</div><div class="pair" role="group" aria-labelledby="lg-founded"><select id="founded_month" name="founded_month" aria-label="Month started" required><option value="">Month</option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><select id="founded_year" name="founded_year" aria-label="Year started" required><option value="">Year</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option value="before-2000">Before 2000</option></select></div><div class="err">Choose the month and year you started.</div></div>
               <div class="field"><label for="team_size">Full-time team, including founders</label><input id="team_size" name="team_size" type="number" min="1" inputmode="numeric" required><div class="err">Enter a number, 1 or more.</div></div>
             </div>
             <div class="field"><label for="problem">What problem do you solve, and for whom?</label><textarea id="problem" name="problem" data-maxwords="100" required></textarea><div class="wc"></div><div class="err">Answer in 100 words or fewer.</div></div>
@@ -829,7 +839,7 @@
   });
 
   /* ---------- steps ---------- */
-  function show(i) {
+  function show(i, scroll = true) {
     current = i;
     steps.forEach((s, k) => s.hidden = k !== i);
     railItems.forEach((li, k) => { li.classList.toggle('current', k === i); li.classList.toggle('done', k < i); li.setAttribute('aria-current', k === i ? 'step' : 'false'); });
@@ -838,9 +848,14 @@
     nextBtn.hidden = i === steps.length - 1;
     submitBtn.hidden = i !== steps.length - 1;
     formError.classList.remove('show');
-    const top = document.getElementById('apply').getBoundingClientRect().top + window.scrollY - 70;
-    if (window.scrollY > top + 200) window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    const h = steps[i].querySelector('h3'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+    const h = steps[i].querySelector('h3'); h.setAttribute('tabindex', '-1');
+    if (scroll) {
+      requestAnimationFrame(() => {
+        const top = steps[i].getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top, behavior: 'auto' });
+        h.focus({ preventScroll: true });
+      });
+    }
   }
   nextBtn.addEventListener('click', () => { if (validateStep(current)) { saveDraft(); show(current + 1); } });
   backBtn.addEventListener('click', () => show(current - 1));
@@ -922,7 +937,7 @@
         visa_type: d.work_authorization === 'Yes — on a visa' ? opt(d.visa_type) : null,
         founders_full_time: d.founders_full_time,
         company: d.company.trim(), website: d.website.trim(), one_liner: d.one_liner.trim(), category: d.category,
-        business_model: d.business_model, stage: d.stage, founded: d.founded, team_size: parseInt(d.team_size, 10),
+        business_model: d.business_model, stage: d.stage, founded: d.founded_year === 'before-2000' ? 'before 2000' : `${d.founded_year}-${d.founded_month}`, team_size: parseInt(d.team_size, 10),
         problem: d.problem.trim(), solution: d.solution.trim(), why_now: d.why_now.trim(), competition: d.competition.trim(),
         demo_link: opt(d.demo_link),
         monthly_revenue: d.monthly_revenue, customers: d.customers.trim(), key_metric: d.key_metric.trim(),
@@ -960,8 +975,7 @@
 
   restoreDraft();
   applyConditions();
-  show(0);
-  window.scrollTo(0, 0);
+  show(0, false);
 })();
 </script>
 </body>
