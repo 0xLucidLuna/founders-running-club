@@ -81,9 +81,11 @@ Here's what happens next:
 
 Pitch Night is Wednesday, January 27 at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.
 
-Want to meet more founders? Consider joining Gevity, Austin's private members club for people building ambitious things. Members get focused workspace with call pods and meeting rooms, a full gym with sauna and cold plunge, and founder roundtables and socials with people who get what you're building. Apply to join, and the Gevity team will invite you for a free tour: ${gevity}
+Want to meet more founders before January 27? Two easy ways:
 
-In the meantime, come run with us on Saturday. It's the best way to meet the people who'll be in the room: ${run}
+Run with Founders Running Club this Saturday. Every Saturday morning, founders, operators and investors run or walk together by Lady Bird Lake, then grab coffee. Go at your own pace. It's the best way to meet the people who'll be in the room: ${run}
+
+Consider joining Gevity, Austin's private members club for people building ambitious things. Members get focused workspace with call pods and meeting rooms, a full gym with sauna and cold plunge, and founder roundtables and socials with people who get what you're building. Apply to join, and the Gevity team will invite you for a free tour: ${gevity}
 
 If anything changes or you have a question, just reply to this email.
 
@@ -102,12 +104,16 @@ Founders Running Club - Austin
 <li>On <strong>Thursday, January 21</strong>, we'll email you to let you know if you're pitching on January 27, with the run of show and a deadline for final slides.</li>
 </ul>
 <p>Pitch Night is <strong>Wednesday, January 27</strong> at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.</p>
-<div style="background:#f4f4f2;border-radius:10px;padding:16px 18px;margin:20px 0;">
-<p style="margin:0 0 8px;"><strong>Want to meet more founders? Consider joining Gevity.</strong></p>
+<div style="background:#f4f4f2;border-radius:10px;padding:18px 18px 20px;margin:20px 0;">
+<p style="margin:0 0 14px;"><strong>Want to meet more founders before January 27?</strong></p>
+<p style="margin:0 0 4px;"><strong>Run with Founders Running Club this Saturday</strong></p>
+<p style="margin:0 0 12px;">Every Saturday morning, founders, operators and investors run or walk together by Lady Bird Lake, then grab coffee. Go at your own pace. It's the best way to meet the people who'll be in the room.</p>
+<p style="margin:0 0 20px;"><a href="${run}" style="display:inline-block;background:#1a1a1a;color:#ffffff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;">Run with FRC this Saturday</a></p>
+<div style="border-top:1px solid #dcdcd8;margin:0 0 18px;"></div>
+<p style="margin:0 0 4px;"><strong>Consider joining Gevity</strong></p>
 <p style="margin:0 0 12px;">Gevity is Austin's private members club for people building ambitious things. Members get focused workspace with call pods and meeting rooms, a full gym with sauna and cold plunge, and founder roundtables and socials with people who get what you're building. Apply to join, and the Gevity team will invite you for a free tour.</p>
 <p style="margin:0;"><a href="${gevity}" style="display:inline-block;background:#1a1a1a;color:#ffffff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;">Apply to join Gevity</a></p>
 </div>
-<p>In the meantime, <a href="${run}" style="color:#1a1a1a;">come run with us on Saturday</a>. It's the best way to meet the people who'll be in the room.</p>
 <p>If anything changes or you have a question, just reply to this email.</p>
 <p>Thank you and good luck!<br>Katya<br><span style="color:#666;">Founders Running Club - Austin</span></p>
 </div>`;
