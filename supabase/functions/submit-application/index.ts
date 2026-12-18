@@ -68,7 +68,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 function confirmationEmail(firstName: string, company: string) {
   const subject = "We got your Pitch Night application";
-  const tour = "https://www.livegevity.co/member-application";
+  const gevity = "https://www.livegevity.co/member-application";
   const run = "https://luma.com/kyucmljf";
   const text = `Hi ${firstName},
 
@@ -77,11 +77,11 @@ Thank you so much for applying to pitch ${company} at Austin Founder Pitch Night
 Here's what happens next:
 - Applications close Friday, January 15 at 11:59 PM CT.
 - Our judges review every application by Wednesday, January 20.
-- On January 20, we'll email you to let you know if you're pitching on January 27, with the run of show and a deadline for final slides.
+- On Thursday, January 21, we'll email you to let you know if you're pitching on January 27, with the run of show and a deadline for final slides.
 
 Pitch Night is Wednesday, January 27 at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.
 
-Want to see the space before Pitch Night? Gevity is Austin's private members club for people building ambitious things: focused workspace with call pods and meeting rooms, a full gym with sauna and cold plunge, and founder roundtables with people who get what you're building. Schedule a free tour: ${tour}
+Want to meet more founders? Consider joining Gevity, Austin's private members club for people building ambitious things. Members get focused workspace with call pods and meeting rooms, a full gym with sauna and cold plunge, and founder roundtables and socials with people who get what you're building. Apply to join, and the Gevity team will invite you for a free tour: ${gevity}
 
 In the meantime, come run with us on Saturday. It's the best way to meet the people who'll be in the room: ${run}
 
@@ -99,13 +99,13 @@ Founders Running Club - Austin
 <ul style="margin-top:0;padding-left:20px;">
 <li>Applications close <strong>Friday, January 15</strong> at 11:59 PM CT.</li>
 <li>Our judges review every application by <strong>Wednesday, January 20</strong>.</li>
-<li>On <strong>January 20</strong>, we'll email you to let you know if you're pitching on January 27, with the run of show and a deadline for final slides.</li>
+<li>On <strong>Thursday, January 21</strong>, we'll email you to let you know if you're pitching on January 27, with the run of show and a deadline for final slides.</li>
 </ul>
 <p>Pitch Night is <strong>Wednesday, January 27</strong> at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.</p>
 <div style="background:#f4f4f2;border-radius:10px;padding:16px 18px;margin:20px 0;">
-<p style="margin:0 0 8px;"><strong>Want to see the space before Pitch Night?</strong></p>
-<p style="margin:0 0 12px;">Gevity is Austin's private members club for people building ambitious things: focused workspace with call pods and meeting rooms, a full gym with sauna and cold plunge, and founder roundtables with people who get what you're building.</p>
-<p style="margin:0;"><a href="${tour}" style="display:inline-block;background:#1a1a1a;color:#ffffff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;">Schedule a free tour of Gevity</a></p>
+<p style="margin:0 0 8px;"><strong>Want to meet more founders? Consider joining Gevity.</strong></p>
+<p style="margin:0 0 12px;">Gevity is Austin's private members club for people building ambitious things. Members get focused workspace with call pods and meeting rooms, a full gym with sauna and cold plunge, and founder roundtables and socials with people who get what you're building. Apply to join, and the Gevity team will invite you for a free tour.</p>
+<p style="margin:0;"><a href="${gevity}" style="display:inline-block;background:#1a1a1a;color:#ffffff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;">Apply to join Gevity</a></p>
 </div>
 <p>In the meantime, <a href="${run}" style="color:#1a1a1a;">come run with us on Saturday</a>. It's the best way to meet the people who'll be in the room.</p>
 <p>If anything changes or you have a question, just reply to this email.</p>
