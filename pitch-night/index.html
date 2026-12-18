@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitch Night, Jan 27 — Founders Running Club Austin × Gevity</title>
+<meta name="description" content="Apply to pitch at Austin Founder Pitch Night on Wednesday, January 27, 2027 at Gevity. Three minutes on stage, three minutes of live feedback from founders and investors. Applications close January 9.">
+<meta property="og:title" content="Pitch Night — Founders Running Club Austin × Gevity">
+<meta property="og:description" content="Three minutes on stage. Three minutes of honest feedback. Wednesday, January 27 at Gevity, Austin. Apply by January 9.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#080808;
+    --bg-soft:#101010;
+    --bg-field:#0d0d0d;
+    --line:rgba(255,255,255,.10);
+    --line-soft:rgba(255,255,255,.06);
+    --line-strong:rgba(255,255,255,.28);
+    --ink:#f4f3f1;
+    --ink-dim:#9a9892;
+    --ink-faint:#6a6862;
+    --merch:#ff5a1f;
+    --error:#ff8a65;
+    --ok:#7ddc9b;
+    --maxw:1180px;
+    --display:'Bricolage Grotesque', sans-serif;
+    --body:'Hanken Grotesk', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body::before{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px;}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);background:rgba(8,8,8,.72);border-bottom:1px solid var(--line-soft);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand img{height:32px;width:auto;display:block;}
+  .brand .chip{font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);border:1px solid var(--line);padding:3px 8px;border-radius:99px;}
+  .nav-links{display:flex;align-items:center;gap:30px;}
+  .nav-links a{font-size:.86rem;color:var(--ink-dim);transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--body);font-weight:600;font-size:.9rem;padding:11px 20px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#080808;cursor:pointer;transition:transform .2s, opacity .2s;}
+  .btn:hover{transform:translateY(-1px);opacity:.88;}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn.ghost:hover{border-color:var(--ink);}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;}
+  .nav-links a.btn{color:#080808;}
+  @media(max-width:820px){.nav-links{gap:0;}.nav-links a:not(.btn){display:none;}.nav-links a.btn{padding:8px 14px;font-size:.8rem;}}
+
+  /* hero */
+  .hero{position:relative;padding:110px 0 90px;border-bottom:1px solid var(--line-soft);overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-12%;top:-20%;width:60vw;height:60vw;max-width:760px;max-height:760px;background:radial-gradient(circle, rgba(255,255,255,.05) 0%, transparent 62%);pointer-events:none;}
+  .hero h1{font-family:'Roboto', Arial, sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1;font-size:clamp(2.3rem,5.8vw,4.4rem);margin:22px 0 0;max-width:900px;}
+  .hero h1 .thin{font-weight:500;color:var(--ink-dim);}
+  .hero .lede{max-width:620px;margin:28px 0 36px;font-size:clamp(1.05rem,2vw,1.24rem);color:var(--ink-dim);}
+  .hero .lede b{color:var(--ink);font-weight:600;}
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;}
+  .deadline{font-size:.9rem;color:var(--ink-dim);}
+  .deadline b{color:var(--ink);}
+  .reveal{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;}
+  @keyframes rise{to{opacity:1;transform:none;}}
+  .d1{animation-delay:.05s;}.d2{animation-delay:.16s;}.d3{animation-delay:.28s;}.d4{animation-delay:.4s;}
+  @media(prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none;}html{scroll-behavior:auto;}}
+
+  /* stats */
+  .stats{border-bottom:1px solid var(--line-soft);}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{padding:30px 24px;border-left:1px solid var(--line-soft);}
+  .stat:first-child{border-left:none;}
+  .stat .num{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,2.4vw,2rem);letter-spacing:-.02em;}
+  .stat .lab{font-size:.76rem;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;margin-top:6px;}
+  @media(max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr);}.stat:nth-child(3){border-left:none;}.stat:nth-child(n+3){border-top:1px solid var(--line-soft);}}
+
+  /* sections */
+  section.block{padding:96px 0;border-bottom:1px solid var(--line-soft);}
+  .sec-head{max-width:680px;margin-bottom:50px;}
+  .sec-head h2{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.02;font-size:clamp(2rem,4.4vw,3.2rem);margin:14px 0 0;}
+  .sec-head p{color:var(--ink-dim);font-size:1.06rem;margin-top:18px;max-width:600px;}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;}
+  .steps.three{grid-template-columns:repeat(3,1fr);}
+  .step{background:var(--bg);padding:32px 26px;min-height:190px;display:flex;flex-direction:column;}
+  .step .k{font-family:var(--display);font-size:.82rem;font-weight:700;color:var(--ink-faint);letter-spacing:.04em;}
+  .step .t{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.01em;margin:16px 0 10px;}
+  .step .b{color:var(--ink-dim);font-size:.95rem;}
+  .step .time{margin-top:auto;font-size:.8rem;color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase;padding-top:18px;}
+  @media(max-width:860px){.steps,.steps.three{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.steps,.steps.three{grid-template-columns:1fr;}}
+  .note{margin-top:26px;color:var(--ink-faint);font-size:.92rem;max-width:680px;}
+
+  /* judges */
+  .judges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .judge{border:1px solid var(--line-soft);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s;}
+  .judge:hover{border-color:var(--line);}
+  .judge .av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#262626,#0e0e0e);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.05rem;}
+  .judge .jn{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.01em;margin-top:6px;}
+  .judge .jr{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);}
+  .judge p{color:var(--ink-dim);font-size:.95rem;}
+  @media(max-width:860px){.judges{grid-template-columns:1fr;}}
+
+  /* who should apply */
+  .criteria{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .crit{border:1px solid var(--line-soft);border-radius:16px;padding:22px 24px;display:flex;gap:14px;align-items:flex-start;}
+  .crit .tick{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font-size:.75rem;margin-top:1px;}
+  .crit p{color:var(--ink-dim);font-size:.98rem;}
+  .crit p b{color:var(--ink);font-weight:600;}
+  @media(max-width:720px){.criteria{grid-template-columns:1fr;}}
+
+  /* ---------- APPLICATION ---------- */
+  .apply-shell{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:start;}
+  @media(max-width:900px){.apply-shell{grid-template-columns:1fr;gap:28px;}}
+  .rail{position:sticky;top:96px;}
+  @media(max-width:900px){.rail{position:static;}}
+  .rail ol{list-style:none;display:flex;flex-direction:column;gap:4px;}
+  .rail li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--ink-faint);font-size:.95rem;}
+  .rail li .n{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-size:.78rem;font-weight:700;flex:none;}
+  .rail li.done{color:var(--ink-dim);}
+  .rail li.done .n{background:var(--ink-faint);border-color:var(--ink-faint);color:#080808;}
+  .rail li.current{color:var(--ink);background:var(--bg-soft);}
+  .rail li.current .n{background:var(--ink);border-color:var(--ink);color:#080808;}
+  .rail .meta{margin-top:22px;font-size:.86rem;color:var(--ink-faint);line-height:1.6;}
+  @media(max-width:900px){.rail ol{flex-direction:row;overflow-x:auto;gap:6px;}.rail li{flex:none;padding:8px 10px;}.rail li .lbl{display:none;}.rail li.current .lbl{display:inline;}}
+
+  .progress{height:3px;background:var(--line-soft);border-radius:99px;overflow:hidden;margin-bottom:34px;}
+  .progress span{display:block;height:100%;background:var(--ink);width:20%;transition:width .3s ease;}
+  @media(prefers-reduced-motion:reduce){.progress span{transition:none;}}
+
+  .fstep[hidden]{display:none;}
+  .fstep h3{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;}
+  .fstep .intro{color:var(--ink-dim);margin:10px 0 32px;max-width:620px;}
+  .fstep .count{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;}
+  @media(max-width:620px){.grid2{grid-template-columns:1fr;}}
+  .field{margin-bottom:24px;}
+  .field[hidden]{display:none;}
+  .field > label, .field > .legend{display:block;font-weight:600;font-size:.95rem;margin-bottom:8px;color:var(--ink);}
+  .opt{font-weight:500;color:var(--ink-faint);font-size:.82rem;margin-left:6px;}
+  .help{font-size:.85rem;color:var(--ink-faint);margin:-2px 0 10px;}
+  input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],input[type=month],select,textarea{
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg-field);
+    border:1px solid var(--line);border-radius:12px;padding:13px 15px;transition:border-color .15s;
+  }
+  input::placeholder,textarea::placeholder{color:var(--ink-faint);}
+  input:hover,select:hover,textarea:hover{border-color:var(--line-strong);}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);}
+  input[type=month]{color-scheme:dark;}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239a9892' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;}
+  select option{background:#101010;}
+  textarea{min-height:120px;resize:vertical;line-height:1.5;}
+  .wc{display:flex;justify-content:flex-end;font-size:.78rem;color:var(--ink-faint);margin-top:6px;}
+  .wc.over{color:var(--error);}
+
+  .choices{display:flex;flex-wrap:wrap;gap:10px;}
+  .choices.stack{flex-direction:column;}
+  .choice{position:relative;}
+  .choice input{position:absolute;opacity:0;width:1px;height:1px;}
+  .choice span{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-size:.94rem;color:var(--ink-dim);cursor:pointer;transition:all .15s;min-height:44px;}
+  .choice span::before{content:"";width:16px;height:16px;flex:none;border:1.5px solid var(--line-strong);border-radius:50%;transition:all .15s;}
+  .choice input[type=checkbox] + span::before{border-radius:5px;}
+  .choice span:hover{border-color:var(--line-strong);color:var(--ink);}
+  .choice input:checked + span{border-color:var(--ink);color:var(--ink);background:var(--bg-soft);}
+  .choice input:checked + span::before{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--bg-soft);}
+  .choice input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px;}
+  .choices.stack .choice span{width:100%;}
+
+  .consent{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-soft);cursor:pointer;color:var(--ink-dim);font-size:.95rem;}
+  .consent:last-of-type{border-bottom:none;}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:#f4f3f1;flex:none;}
+
+  .file{border:1px dashed var(--line-strong);border-radius:14px;padding:22px;text-align:center;color:var(--ink-dim);font-size:.94rem;cursor:pointer;transition:border-color .15s, background .15s;display:block;}
+  .file:hover,.file.drag{border-color:var(--ink);background:var(--bg-soft);}
+  .file input{position:absolute;opacity:0;width:1px;height:1px;}
+  .file b{color:var(--ink);}
+  .file .fname{display:block;margin-top:8px;color:var(--ink);font-weight:600;}
+
+  .err{display:none;color:var(--error);font-size:.85rem;margin-top:8px;}
+  .field.invalid .err{display:block;}
+  .field.invalid input,.field.invalid select,.field.invalid textarea,.field.invalid .file{border-color:var(--error);}
+  .warn{border:1px solid var(--line);border-left:3px solid var(--merch);border-radius:10px;padding:12px 16px;font-size:.9rem;color:var(--ink-dim);margin-top:10px;}
+  .warn[hidden]{display:none;}
+
+  .group-title{font-family:var(--display);font-weight:700;font-size:1.1rem;margin:14px 0 18px;padding-top:22px;border-top:1px solid var(--line-soft);}
+
+  .form-nav{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line-soft);}
+  .saved{font-size:.82rem;color:var(--ink-faint);}
+  .form-error{display:none;margin-top:18px;border:1px solid var(--error);border-radius:12px;padding:14px 16px;color:var(--ink);font-size:.94rem;}
+  .form-error.show{display:block;}
+  .form-error a{border-bottom:1px solid var(--line-strong);}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+
+  .success{text-align:left;padding:10px 0;}
+  .success h3{font-family:var(--display);font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:700;letter-spacing:-.02em;}
+  .success p{color:var(--ink-dim);margin-top:14px;max-width:560px;}
+  .success .cta-row{margin-top:28px;}
+  .spinner{width:16px;height:16px;border:2px solid rgba(8,8,8,.25);border-top-color:#080808;border-radius:50%;animation:spin .7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* footer */
+  footer{padding:56px 0 44px;}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center;}
+  .foot img{height:38px;width:auto;}
+  .foot p{color:var(--ink-faint);font-size:.88rem;}
+  .foot a{color:var(--ink-dim);border-bottom:1px solid var(--line);}
+  .foot a:hover{color:var(--ink);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" aria-label="Founders Running Club Austin home">
+      <img src="/assets/frc-logo.png" alt="Founders Running Club">
+      <span class="chip">Austin</span>
+    </a>
+    <nav class="nav-links" aria-label="Pitch Night">
+      <a href="#evening">The evening</a>
+      <a href="#judges">Judges</a>
+      <a href="#who">Who should apply</a>
+      <a class="btn" href="#apply">Apply to pitch →</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow reveal d1">Austin Founder Pitch Night · Gevity × Founders Running Club</div>
+    <h1 class="reveal d2">Three minutes on stage.<br><span class="thin">Three minutes of honest feedback.</span></h1>
+    <p class="lede reveal d3">A small group of Austin founders will pitch to people who have <b>built, backed and sold companies</b>, then get live feedback in front of a room of founders, operators and investors.</p>
+    <div class="cta-row reveal d4">
+      <a class="btn" href="#apply">Apply to pitch →</a>
+      <span class="deadline">Applications close <b>Saturday, January 9</b></span>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Event details">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><div class="num">Wed · Jan 27</div><div class="lab">2027</div></div>
+      <div class="stat"><div class="num">5:30–8:30 PM</div><div class="lab">Central time</div></div>
+      <div class="stat"><div class="num">Gevity</div><div class="lab">Austin, TX</div></div>
+      <div class="stat"><div class="num">3 + 3 min</div><div class="lab">Pitch + feedback</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="evening">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The evening</div>
+      <h2>A curated room, not a demo day.</h2>
+      <p>Pitch Night is about feedback and connection. Each founder gets a hard three minutes to pitch, then three minutes of direct feedback from the panel.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="k">01</div><div class="t">Arrive &amp; mingle</div><div class="b">Drinks and introductions before the pitches start.</div><div class="time">5:30 PM</div></div>
+      <div class="step"><div class="k">02</div><div class="t">Meet the panel</div><div class="b">The judges introduce themselves and what they look for.</div><div class="time">6:00 PM</div></div>
+      <div class="step"><div class="k">03</div><div class="t">Pitches &amp; feedback</div><div class="b">Three minutes to pitch, three minutes of feedback. Slides stop at time.</div><div class="time">6:15 PM</div></div>
+      <div class="step"><div class="k">04</div><div class="t">Food &amp; networking</div><div class="b">Keep the conversations going with founders, operators and investors.</div><div class="time">7:30 – 8:30 PM</div></div>
+    </div>
+    <p class="note">Pitching does not imply or guarantee funding or investment.</p>
+  </div>
+</section>
+
+<section class="block" id="judges">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The panel</div>
+      <h2>Pitch to people who've done it.</h2>
+      <p>Three judges who look at a company from different angles: early-stage potential, how the product scales, and how healthy the business is.</p>
+    </div>
+    <div class="judges">
+      <article class="judge">
+        <span class="av" aria-hidden="true">OM</span>
+        <div><div class="jn">Oksana Malysheva</div><div class="jr">Sputnik ATX</div></div>
+        <p>CEO and Managing Partner of Sputnik ATX, the Austin venture fund and accelerator she co-founded in 2017. Physicist with a PhD from the University of Pennsylvania, formerly at McKinsey and Motorola. Forbes 50 Over 50 (2023).</p>
+      </article>
+      <article class="judge">
+        <span class="av" aria-hidden="true">SR</span>
+        <div><div class="jn">Sergei Rudakov</div><div class="jr">Jiro Health</div></div>
+        <p>Founding member and CTO of Jiro Health, an Austin healthcare data company. Previously CTO of Lasso, the healthcare marketing platform, through its 2022 acquisition by IQVIA.</p>
+      </article>
+      <article class="judge">
+        <span class="av" aria-hidden="true">CT</span>
+        <div><div class="jn">Connor Tomkies</div><div class="jr">Operator Equity</div></div>
+        <p>Former CEO of SupportNinja, which received a majority investment from BV Investment Partners in 2021. Now Managing Partner at Operator Equity, investing in founder-led businesses, and host of the Made It Podcast.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Who should apply</div>
+      <h2>Founders building something real.</h2>
+      <p>Bootstrapped and venture-backed companies are equally welcome, and you don't need to be raising.</p>
+    </div>
+    <div class="criteria">
+      <div class="crit"><span class="tick" aria-hidden="true">✓</span><p><b>You're a founder or co-founder</b> working on the company today.</p></div>
+      <div class="crit"><span class="tick" aria-hidden="true">✓</span><p><b>You're past the idea stage</b>: a working product, an MVP, paying customers or signed pilots.</p></div>
+      <div class="crit"><span class="tick" aria-hidden="true">✓</span><p><b>You're in Austin</b> or closely tied to Austin's startup community.</p></div>
+      <div class="crit"><span class="tick" aria-hidden="true">✓</span><p><b>You can pitch in person</b> at Gevity on Wednesday, January 27.</p></div>
+    </div>
+    <div style="margin-top:56px;">
+      <div class="eyebrow" style="margin-bottom:22px;">How selection works</div>
+      <div class="steps three">
+        <div class="step"><div class="k">01</div><div class="t">Apply by Jan 9</div><div class="b">Fill in the application below and upload your deck. It takes about 20 minutes.</div><div class="time">Closes 11:59 PM CT</div></div>
+        <div class="step"><div class="k">02</div><div class="t">Panel review</div><div class="b">The judges read every application and choose a small group of founders to pitch.</div><div class="time">Jan 10 – 14</div></div>
+        <div class="step"><div class="k">03</div><div class="t">Pitch on Jan 27</div><div class="b">Selected founders hear from us by email with the details and a deadline for final slides.</div><div class="time">By Jan 15</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPLICATION ============ -->
+<section class="block" id="apply">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Application</div>
+      <h2>Apply to pitch.</h2>
+      <p>Five short parts. Your answers save on this device as you go, so you can come back to finish. Judges don't sign NDAs, so please don't share anything confidential.</p>
+    </div>
+
+    <div class="apply-shell">
+      <aside class="rail" aria-label="Application progress">
+        <ol id="rail">
+          <li class="current"><span class="n">1</span><span class="lbl">About you</span></li>
+          <li><span class="n">2</span><span class="lbl">Eligibility</span></li>
+          <li><span class="n">3</span><span class="lbl">Your company</span></li>
+          <li><span class="n">4</span><span class="lbl">Traction &amp; capital</span></li>
+          <li><span class="n">5</span><span class="lbl">Founders &amp; your ask</span></li>
+        </ol>
+        <p class="meta">About 20 minutes.<br>Closes Saturday, January 9, 11:59 PM CT.<br>Questions? <a href="mailto:katya@austinfoundersrc.com" style="border-bottom:1px solid var(--line);">katya@austinfoundersrc.com</a></p>
+      </aside>
+
+      <div>
+        <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+        <form id="app" novalidate>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company_fax" tabindex="-1" autocomplete="off"></label></div>
+
+          <!-- STEP 1 -->
+          <fieldset class="fstep" data-step="1" style="border:none;">
+            <div class="count">Step 1 of 5</div>
+            <h3>About you</h3>
+            <p class="intro">The founder we should contact. If you're selected, we'll use your phone only for event-day logistics.</p>
+            <div class="grid2">
+              <div class="field"><label for="first_name">First name</label><input id="first_name" name="first_name" type="text" autocomplete="given-name" required><div class="err">Enter your first name.</div></div>
+              <div class="field"><label for="last_name">Last name</label><input id="last_name" name="last_name" type="text" autocomplete="family-name" required><div class="err">Enter your last name.</div></div>
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err">Enter an email like name@company.com.</div></div>
+              <div class="field"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(512) 555-0123" required><div class="err">Enter a phone number we can text on the day.</div></div>
+              <div class="field"><label for="linkedin">LinkedIn profile</label><input id="linkedin" name="linkedin" type="url" placeholder="https://linkedin.com/in/…" required><div class="err">Paste the full link to your LinkedIn profile.</div></div>
+              <div class="field"><label for="role">Your role</label><input id="role" name="role" type="text" placeholder="Co-founder & CEO" required><div class="err">Tell us your role at the company.</div></div>
+            </div>
+            <div class="field"><label for="cofounders">Co-founders <span class="opt">Optional</span></label><p class="help">Name, role and LinkedIn for each.</p><textarea id="cofounders" name="cofounders" rows="3"></textarea></div>
+            <div class="field"><label for="backup_pitcher">Backup pitcher <span class="opt">Optional</span></label><p class="help">If you can't make it on the night, who from your team would pitch instead?</p><input id="backup_pitcher" name="backup_pitcher" type="text"></div>
+          </fieldset>
+
+          <!-- STEP 2 -->
+          <fieldset class="fstep" data-step="2" style="border:none;" hidden>
+            <div class="count">Step 2 of 5</div>
+            <h3>Eligibility</h3>
+            <p class="intro">A few quick checks so we can plan the night.</p>
+            <div class="field" data-group="attend_in_person">
+              <div class="legend" id="lg-attend">Can you pitch in person at Gevity on Wednesday, January 27, from 5:30 to 8:30 PM?</div>
+              <div class="choices" role="radiogroup" aria-labelledby="lg-attend">
+                <label class="choice"><input type="radio" name="attend_in_person" value="yes" required><span>Yes</span></label>
+                <label class="choice"><input type="radio" name="attend_in_person" value="no"><span>No</span></label>
+              </div>
+              <div class="warn" id="attend-warn" hidden>Pitch Night is in person only, so we can't select remote pitches this time. You're still welcome to apply if a co-founder can pitch for you; add them as your backup pitcher in step 1.</div>
+              <div class="err">Choose one.</div>
+            </div>
+            <div class="field" data-group="austin_based">
+              <div class="legend" id="lg-austin">Where is your company based?</div>
+              <div class="choices" role="radiogroup" aria-labelledby="lg-austin">
+                <label class="choice"><input type="radio" name="austin_based" value="Austin area" required><span>Austin area</span></label>
+                <label class="choice"><input type="radio" name="austin_based" value="Elsewhere in Texas"><span>Elsewhere in Texas</span></label>
+                <label class="choice"><input type="radio" name="austin_based" value="Outside Texas"><span>Outside Texas</span></label>
+              </div>
+              <div class="err">Choose one.</div>
+            </div>
+            <div class="field" data-show-if="austin_based=Elsewhere in Texas|Outside Texas" hidden>
+              <label for="austin_connection">What's your connection to Austin?</label>
+              <textarea id="austin_connection" name="austin_connection" rows="3" data-req-when-shown></textarea>
+              <div class="err">Tell us how you're connected to Austin.</div>
+            </div>
+            <div class="field">
+              <label for="work_authorization">Are you authorized to work in the United States?</label>
+              <p class="help">This doesn't decide selection. It helps investor judges know what follow-up is realistic.</p>
+              <select id="work_authorization" name="work_authorization" required>
+                <option value="">Choose one</option>
+                <option>Yes — US citizen or permanent resident</option>
+                <option>Yes — on a visa</option>
+                <option>No</option>
+                <option>Prefer to discuss</option>
+              </select>
+              <div class="err">Choose one.</div>
+            </div>
+            <div class="field" data-show-if="work_authorization=Yes — on a visa" hidden>
+              <label for="visa_type">Which visa? <span class="opt">Optional</span></label>
+              <input id="visa_type" name="visa_type" type="text" placeholder="O-1, E-2, H-1B…">
+            </div>
+            <div class="field" data-group="founders_full_time">
+              <div class="legend" id="lg-ft">Is every founder full-time on the company?</div>
+              <div class="choices" role="radiogroup" aria-labelledby="lg-ft">
+                <label class="choice"><input type="radio" name="founders_full_time" value="Yes, all founders" required><span>Yes, all founders</span></label>
+                <label class="choice"><input type="radio" name="founders_full_time" value="Not yet"><span>Not yet</span></label>
+              </div>
+              <div class="err">Choose one.</div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 3 -->
+          <fieldset class="fstep" data-step="3" style="border:none;" hidden>
+            <div class="count">Step 3 of 5</div>
+            <h3>Your company</h3>
+            <p class="intro">Short and specific beats polished. Judges read every answer.</p>
+            <div class="grid2">
+              <div class="field"><label for="company">Company name</label><input id="company" name="company" type="text" autocomplete="organization" required><div class="err">Enter your company name.</div></div>
+              <div class="field"><label for="website">Website or product link</label><input id="website" name="website" type="url" placeholder="https://" required><div class="err">Enter a full link, starting with https://</div></div>
+            </div>
+            <div class="field">
+              <label for="one_liner">What you do, in one sentence</label>
+              <p class="help">15 words or fewer. Who it's for and what it does.</p>
+              <input id="one_liner" name="one_liner" type="text" data-maxwords="15" required>
+              <div class="wc"></div>
+              <div class="err">Write one sentence of 15 words or fewer.</div>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                  <option value="">Choose one</option>
+                  <option>AI / software</option><option>Fintech</option><option>Health &amp; wellness</option><option>Consumer / CPG</option><option>Marketplace</option><option>Services</option><option>Hardware / deep tech</option><option>Climate &amp; energy</option><option>Education</option><option>Other</option>
+                </select>
+                <div class="err">Choose a category.</div>
+              </div>
+              <div class="field">
+                <label for="business_model">Business model</label>
+                <select id="business_model" name="business_model" required>
+                  <option value="">Choose one</option>
+                  <option>Subscription / SaaS</option><option>Usage or transaction fees</option><option>Marketplace take rate</option><option>Services</option><option>Product sales</option><option>Other</option>
+                </select>
+                <div class="err">Choose a business model.</div>
+              </div>
+              <div class="field">
+                <label for="stage">Stage</label>
+                <select id="stage" name="stage" required>
+                  <option value="">Choose one</option>
+                  <option>Prototype or MVP</option><option>Launched, no revenue yet</option><option>Early revenue</option><option>Growing revenue</option><option>Profitable</option>
+                </select>
+                <div class="err">Choose your stage.</div>
+              </div>
+              <div class="field"><label for="founded">When did you start?</label><input id="founded" name="founded" type="month" required><div class="err">Choose the month you started.</div></div>
+              <div class="field"><label for="team_size">Full-time team, including founders</label><input id="team_size" name="team_size" type="number" min="1" inputmode="numeric" required><div class="err">Enter a number, 1 or more.</div></div>
+            </div>
+            <div class="field"><label for="problem">What problem do you solve, and for whom?</label><textarea id="problem" name="problem" data-maxwords="100" required></textarea><div class="wc"></div><div class="err">Answer in 100 words or fewer.</div></div>
+            <div class="field"><label for="solution">How does your product solve it?</label><textarea id="solution" name="solution" data-maxwords="100" required></textarea><div class="wc"></div><div class="err">Answer in 100 words or fewer.</div></div>
+            <div class="field"><label for="why_now">Why now?</label><p class="help">What changed that makes this possible or urgent today?</p><textarea id="why_now" name="why_now" data-maxwords="75" required></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
+            <div class="field"><label for="competition">Who else solves this, and why will you win?</label><textarea id="competition" name="competition" data-maxwords="100" required></textarea><div class="wc"></div><div class="err">Answer in 100 words or fewer.</div></div>
+            <div class="field"><label for="demo_link">Demo or product video <span class="opt">Optional, strongly encouraged</span></label><p class="help">A link to try the product, or a video of 2 minutes or less showing it working.</p><input id="demo_link" name="demo_link" type="url" placeholder="https://"><div class="err">Enter a full link, starting with https://</div></div>
+          </fieldset>
+
+          <!-- STEP 4 -->
+          <fieldset class="fstep" data-step="4" style="border:none;" hidden>
+            <div class="count">Step 4 of 5</div>
+            <h3>Traction &amp; capital</h3>
+            <p class="intro">Ranges are fine. Bootstrapped and profitable businesses score just as well as venture-backed ones.</p>
+            <div class="grid2">
+              <div class="field">
+                <label for="monthly_revenue">Monthly revenue today</label>
+                <select id="monthly_revenue" name="monthly_revenue" required>
+                  <option value="">Choose one</option>
+                  <option>$0</option><option>Under $10K</option><option>$10K – $50K</option><option>$50K – $250K</option><option>$250K – $1M</option><option>Over $1M</option>
+                </select>
+                <div class="err">Choose a range.</div>
+              </div>
+              <div class="field">
+                <label for="total_raised">Total raised to date</label>
+                <select id="total_raised" name="total_raised" required>
+                  <option value="">Choose one</option>
+                  <option>Bootstrapped, nothing raised</option><option>Under $250K</option><option>$250K – $1M</option><option>$1M – $3M</option><option>Over $3M</option>
+                </select>
+                <div class="err">Choose a range.</div>
+              </div>
+            </div>
+            <div class="field"><label for="customers">Customers, pilots or signed LOIs</label><input id="customers" name="customers" type="text" placeholder="e.g. 14 paying customers, 3 pilots, 2 LOIs" required><div class="err">Tell us who's using or paying for it.</div></div>
+            <div class="field"><label for="key_metric">Your most important metric right now, and its value</label><input id="key_metric" name="key_metric" type="text" placeholder="e.g. 38% month-over-month revenue growth" required><div class="err">Share one metric and its value.</div></div>
+            <div class="field" data-group="profitability">
+              <div class="legend" id="lg-profit">Is the business profitable or cash-flow positive?</div>
+              <div class="choices" role="radiogroup" aria-labelledby="lg-profit">
+                <label class="choice"><input type="radio" name="profitability" value="Yes" required><span>Yes</span></label>
+                <label class="choice"><input type="radio" name="profitability" value="Break-even"><span>Break-even</span></label>
+                <label class="choice"><input type="radio" name="profitability" value="No"><span>No</span></label>
+              </div>
+              <div class="err">Choose one.</div>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label for="gross_margin">Gross margin <span class="opt">Optional</span></label>
+                <select id="gross_margin" name="gross_margin">
+                  <option value="">Choose one</option>
+                  <option>Under 30%</option><option>30% – 60%</option><option>60% – 80%</option><option>Over 80%</option><option>Don't know yet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="largest_customer_share">Largest customer's share of revenue <span class="opt">Optional</span></label>
+                <select id="largest_customer_share" name="largest_customer_share">
+                  <option value="">Choose one</option>
+                  <option>Under 10%</option><option>10% – 25%</option><option>25% – 50%</option><option>Over 50%</option><option>No revenue yet</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" data-group="raising_now">
+              <div class="legend" id="lg-raise">Are you raising money?</div>
+              <div class="choices" role="radiogroup" aria-labelledby="lg-raise">
+                <label class="choice"><input type="radio" name="raising_now" value="Yes, now" required><span>Yes, now</span></label>
+                <label class="choice"><input type="radio" name="raising_now" value="In the next 6 months"><span>In the next 6 months</span></label>
+                <label class="choice"><input type="radio" name="raising_now" value="No"><span>No</span></label>
+              </div>
+              <div class="err">Choose one.</div>
+            </div>
+            <div class="field" data-show-if="raising_now=Yes, now|In the next 6 months" hidden>
+              <label for="raise_details">How much, and on what terms?</label>
+              <input id="raise_details" name="raise_details" type="text" placeholder="e.g. $750K on a post-money SAFE" data-req-when-shown>
+              <div class="err">Tell us the amount and the terms, even roughly.</div>
+            </div>
+            <div class="field" data-group="capital_fit" data-min="1">
+              <div class="legend" id="lg-cap">What kind of capital fits your business?</div>
+              <p class="help">Pick all that apply.</p>
+              <div class="choices" role="group" aria-labelledby="lg-cap">
+                <label class="choice"><input type="checkbox" name="capital_fit" value="Venture capital"><span>Venture capital</span></label>
+                <label class="choice"><input type="checkbox" name="capital_fit" value="Angels"><span>Angels</span></label>
+                <label class="choice"><input type="checkbox" name="capital_fit" value="Accelerator"><span>Accelerator</span></label>
+                <label class="choice"><input type="checkbox" name="capital_fit" value="Revenue-based or debt"><span>Revenue-based or debt</span></label>
+                <label class="choice"><input type="checkbox" name="capital_fit" value="None, staying bootstrapped"><span>None, staying bootstrapped</span></label>
+                <label class="choice"><input type="checkbox" name="capital_fit" value="Open to acquisition"><span>Open to acquisition</span></label>
+              </div>
+              <div class="err">Pick at least one.</div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 5 -->
+          <fieldset class="fstep" data-step="5" style="border:none;" hidden>
+            <div class="count">Step 5 of 5</div>
+            <h3>Founders &amp; your ask</h3>
+            <p class="intro">Why you, what you want from the judges, and your deck.</p>
+            <div class="field"><label for="why_you">Why are you the right person to build this?</label><textarea id="why_you" name="why_you" data-maxwords="100" required></textarea><div class="wc"></div><div class="err">Answer in 100 words or fewer.</div></div>
+            <div class="field"><label for="impressive">Something impressive each founder has built or achieved</label><textarea id="impressive" name="impressive" data-maxwords="75" required></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
+            <div class="field" data-group="prior_company">
+              <div class="legend" id="lg-prior">Have you started a company before?</div>
+              <div class="choices" role="radiogroup" aria-labelledby="lg-prior">
+                <label class="choice"><input type="radio" name="prior_company" value="Yes, and exited" required><span>Yes, and exited</span></label>
+                <label class="choice"><input type="radio" name="prior_company" value="Yes, no exit"><span>Yes, no exit</span></label>
+                <label class="choice"><input type="radio" name="prior_company" value="No, this is my first"><span>No, this is my first</span></label>
+              </div>
+              <div class="err">Choose one.</div>
+            </div>
+
+            <div class="group-title">What you want from the judges</div>
+            <div class="field" data-group="feedback_wanted" data-min="1" data-max="2">
+              <div class="legend" id="lg-fb">Which feedback do you want most?</div>
+              <p class="help">Pick up to 2.</p>
+              <div class="choices" role="group" aria-labelledby="lg-fb">
+                <label class="choice"><input type="checkbox" name="feedback_wanted" value="Fundraising"><span>Fundraising</span></label>
+                <label class="choice"><input type="checkbox" name="feedback_wanted" value="Go-to-market"><span>Go-to-market</span></label>
+                <label class="choice"><input type="checkbox" name="feedback_wanted" value="Pricing"><span>Pricing</span></label>
+                <label class="choice"><input type="checkbox" name="feedback_wanted" value="Product"><span>Product</span></label>
+                <label class="choice"><input type="checkbox" name="feedback_wanted" value="Hiring"><span>Hiring</span></label>
+                <label class="choice"><input type="checkbox" name="feedback_wanted" value="Operations and scaling"><span>Operations and scaling</span></label>
+                <label class="choice"><input type="checkbox" name="feedback_wanted" value="Exit planning"><span>Exit planning</span></label>
+              </div>
+              <div class="err">Pick 1 or 2.</div>
+            </div>
+            <div class="field"><label for="biggest_question">Your biggest open question or risk right now</label><textarea id="biggest_question" name="biggest_question" data-maxwords="75" required></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
+            <div class="field" data-group="wants_intros">
+              <div class="legend" id="lg-intros">Want intros to investors or acquirers after the event? <span class="opt">Optional</span></div>
+              <div class="choices" role="radiogroup" aria-labelledby="lg-intros">
+                <label class="choice"><input type="radio" name="wants_intros" value="Yes"><span>Yes</span></label>
+                <label class="choice"><input type="radio" name="wants_intros" value="No"><span>No</span></label>
+              </div>
+            </div>
+
+            <div class="group-title">Materials</div>
+            <div class="field" id="deck-field">
+              <div class="legend">Pitch deck</div>
+              <p class="help">PDF, 10 slides or fewer, up to 10 MB. You can send a final version later if you're selected.</p>
+              <label class="file" id="dropzone"><input type="file" id="deck" name="deck" accept="application/pdf,.pdf"><b>Choose a PDF</b> or drop it here<span class="fname" id="deck-name"></span></label>
+              <div class="err" id="deck-err">Upload your deck as a PDF up to 10 MB.</div>
+            </div>
+            <div class="field"><label for="video_link">60-second pitch video <span class="opt">Optional</span></label><p class="help">A phone video is perfect. Loom, YouTube or Google Drive link.</p><input id="video_link" name="video_link" type="url" placeholder="https://"><div class="err">Enter a full link, starting with https://</div></div>
+
+            <div class="group-title">Last details</div>
+            <div class="field"><label for="judge_conflicts">Do you know any of the judges personally, or does one of them have a stake in your company?</label><p class="help">Write "None" if not. A judge with a conflict sits out your score.</p><input id="judge_conflicts" name="judge_conflicts" type="text" required><div class="err">Write "None" if there's no connection.</div></div>
+            <div class="grid2">
+              <div class="field">
+                <label for="heard_from">How did you hear about Pitch Night? <span class="opt">Optional</span></label>
+                <select id="heard_from" name="heard_from">
+                  <option value="">Choose one</option>
+                  <option>Founders Running Club</option><option>Gevity</option><option>A judge</option><option>LinkedIn</option><option>A friend</option><option>Other</option>
+                </select>
+              </div>
+              <div class="field" data-group="frc_member">
+                <div class="legend" id="lg-frc">Do you run with FRC Austin? <span class="opt">Optional</span></div>
+                <div class="choices" role="radiogroup" aria-labelledby="lg-frc">
+                  <label class="choice"><input type="radio" name="frc_member" value="Yes"><span>Yes</span></label>
+                  <label class="choice"><input type="radio" name="frc_member" value="Not yet"><span>Not yet</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="field"><label for="accessibility">Anything we can do to make the night accessible for you? <span class="opt">Optional</span></label><input id="accessibility" name="accessibility" type="text"></div>
+
+            <div class="field" data-group="consents" data-all>
+              <div class="legend">Please confirm</div>
+              <label class="consent"><input type="checkbox" name="consents" value="in_person"><span>I can pitch in person at Gevity on January 27.</span></label>
+              <label class="consent"><input type="checkbox" name="consents" value="time_limit"><span>I'll keep to a hard 3-minute pitch. Slides stop at time.</span></label>
+              <label class="consent"><input type="checkbox" name="consents" value="no_nda"><span>I understand judges and organizers don't sign NDAs.</span></label>
+              <label class="consent"><input type="checkbox" name="consents" value="no_funding_guarantee"><span>I understand pitching doesn't imply or guarantee investment.</span></label>
+              <label class="consent"><input type="checkbox" name="consents" value="media"><span>I agree to be photographed and filmed on stage.</span></label>
+              <label class="consent"><input type="checkbox" name="consents" value="sharing"><span>My application may be shared with the judges, Gevity and Founders Running Club organizers.</span></label>
+              <label class="consent"><input type="checkbox" name="consents" value="accurate"><span>The information in this application is accurate.</span></label>
+              <div class="err">Please confirm each item to submit.</div>
+            </div>
+          </fieldset>
+
+          <div class="form-error" id="form-error" role="alert"></div>
+
+          <div class="form-nav" id="form-nav">
+            <button type="button" class="btn ghost" id="back" hidden>← Back</button>
+            <span class="saved" id="saved" aria-live="polite"></span>
+            <button type="button" class="btn" id="next">Continue →</button>
+            <button type="submit" class="btn" id="submit" hidden>Submit application</button>
+          </div>
+        </form>
+
+        <div class="success" id="success" hidden tabindex="-1">
+          <div class="eyebrow">Application received</div>
+          <h3 style="margin-top:14px;">Thank you. You're in the running.</h3>
+          <p>The judges review every application after January 9. Selected founders hear from us by email by January 15, with the run of show and a deadline for final slides.</p>
+          <p>In the meantime, come run with us on Saturday. It's the best way to meet the people who'll be in the room.</p>
+          <div class="cta-row">
+            <a class="btn" href="https://luma.com/kyucmljf" target="_blank" rel="noopener">RSVP for Saturday →</a>
+            <a class="btn ghost" href="/">Back to FRC Austin</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="/" aria-label="Founders Running Club Austin home"><img src="/assets/frc-logo.png" alt="Founders Running Club Austin"></a>
+    <p>Austin Founder Pitch Night · Gevity × Founders Running Club · Questions: <a href="mailto:katya@austinfoundersrc.com">katya@austinfoundersrc.com</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const SUPABASE_URL = 'https://zcbabuqehslbyqnzlnde.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_EXqSiKNbWzTtk9Oa22g00g_AxOv3yJ3'; // publishable: insert-only access, enforced by row-level security
+  const DRAFT_KEY = 'frc-pitch-night-2027';
+  const MAX_DECK = 10 * 1024 * 1024;
+  const openedAt = Date.now();
+
+  const form = document.getElementById('app');
+  const steps = [...form.querySelectorAll('.fstep')];
+  const railItems = [...document.querySelectorAll('#rail li')];
+  const bar = document.getElementById('bar');
+  const backBtn = document.getElementById('back');
+  const nextBtn = document.getElementById('next');
+  const submitBtn = document.getElementById('submit');
+  const savedEl = document.getElementById('saved');
+  const formError = document.getElementById('form-error');
+  const deckInput = document.getElementById('deck');
+  const deckName = document.getElementById('deck-name');
+  const dropzone = document.getElementById('dropzone');
+  let current = 0;
+
+  /* ---------- helpers ---------- */
+  const words = s => (s.trim().match(/\S+/g) || []).length;
+  const isHidden = el => !!el.closest('[hidden]');
+  const fieldOf = el => el.closest('.field');
+  const isUrl = v => { try { const u = new URL(v); return u.protocol === 'https:' || u.protocol === 'http:'; } catch { return false; } };
+
+  function setInvalid(field, bad, msg) {
+    if (!field) return;
+    field.classList.toggle('invalid', bad);
+    const err = field.querySelector('.err');
+    if (msg && err) err.textContent = msg;
+    field.querySelectorAll('input,select,textarea').forEach(i => i.setAttribute('aria-invalid', bad ? 'true' : 'false'));
+  }
+
+  /* ---------- validation ---------- */
+  function checkControl(el) {
+    const v = (el.value || '').trim();
+    const required = el.required || (el.hasAttribute('data-req-when-shown') && !isHidden(el));
+    if (required && !v) return false;
+    if (!v) return true;
+    if (el.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return false;
+    if (el.type === 'url' && !isUrl(v)) return false;
+    if (el.type === 'number' && (!/^\d+$/.test(v) || +v < 1)) return false;
+    if (el.dataset.maxwords && words(v) > +el.dataset.maxwords) return false;
+    return true;
+  }
+
+  function checkGroup(field) {
+    const boxes = [...field.querySelectorAll('input[type=checkbox],input[type=radio]')];
+    const n = boxes.filter(b => b.checked).length;
+    if (field.hasAttribute('data-all')) return n === boxes.length;
+    const min = field.dataset.min ? +field.dataset.min : (boxes.some(b => b.required) ? 1 : 0);
+    const max = field.dataset.max ? +field.dataset.max : Infinity;
+    return n >= min && n <= max;
+  }
+
+  function checkDeck() {
+    const f = deckInput.files[0];
+    if (!f) return 'Upload your deck as a PDF up to 10 MB.';
+    if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') return 'The deck needs to be a PDF.';
+    if (f.size > MAX_DECK) return 'That file is over 10 MB. Compress it or remove a few images and try again.';
+    return '';
+  }
+
+  function validateField(field) {
+    if (!field || isHidden(field)) return true;
+    let ok = true;
+    if (field.id === 'deck-field') {
+      const msg = checkDeck(); ok = !msg; setInvalid(field, !ok, msg || undefined); return ok;
+    }
+    if (field.dataset.group) ok = checkGroup(field);
+    else field.querySelectorAll('input,select,textarea').forEach(el => { if (!checkControl(el)) ok = false; });
+    setInvalid(field, !ok);
+    return ok;
+  }
+
+  function validateStep(i) {
+    const fields = [...steps[i].querySelectorAll('.field')].filter(f => !isHidden(f));
+    let firstBad = null;
+    fields.forEach(f => { if (!validateField(f) && !firstBad) firstBad = f; });
+    if (i === 1 && form.attend_in_person.value === 'no' && !form.backup_pitcher.value.trim()) {
+      const f = form.querySelector('[data-group="attend_in_person"]');
+      setInvalid(f, true, 'Pitch Night is in person only. Choose Yes, or add a backup pitcher in step 1.');
+      firstBad = firstBad || f;
+    }
+    if (firstBad) {
+      const focusable = firstBad.querySelector('input:not([type=hidden]),select,textarea');
+      firstBad.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      if (focusable) setTimeout(() => focusable.focus({ preventScroll: true }), 250);
+    }
+    return !firstBad;
+  }
+
+  /* blur-first validation, instant clear */
+  form.addEventListener('focusout', e => {
+    const f = fieldOf(e.target);
+    if (!f || f.dataset.group) return;
+    if ((e.target.value || '').trim() || f.classList.contains('invalid')) validateField(f);
+  });
+  form.addEventListener('input', e => {
+    const f = fieldOf(e.target);
+    if (f && f.classList.contains('invalid')) validateField(f);
+    if (e.target.dataset && e.target.dataset.maxwords) updateCount(e.target);
+  });
+  form.addEventListener('change', e => {
+    const f = fieldOf(e.target);
+    if (f && f.dataset.group && f.classList.contains('invalid')) validateField(f);
+    applyConditions();
+  });
+
+  /* word counters */
+  function updateCount(el) {
+    const wc = fieldOf(el).querySelector('.wc');
+    if (!wc) return;
+    const n = words(el.value), max = +el.dataset.maxwords;
+    wc.textContent = `${n} / ${max} words`;
+    wc.classList.toggle('over', n > max);
+  }
+
+  /* limit "pick up to 2" */
+  form.querySelectorAll('[data-max]').forEach(group => {
+    group.addEventListener('change', () => {
+      const max = +group.dataset.max;
+      const boxes = [...group.querySelectorAll('input[type=checkbox]')];
+      const n = boxes.filter(b => b.checked).length;
+      boxes.forEach(b => { if (!b.checked) b.disabled = n >= max; b.closest('.choice').style.opacity = b.disabled ? .45 : 1; });
+    });
+  });
+
+  /* conditional fields */
+  function applyConditions() {
+    form.querySelectorAll('[data-show-if]').forEach(f => {
+      const [name, vals] = f.dataset.showIf.split('=');
+      const el = form.elements[name];
+      const val = el ? (el.value || '') : '';
+      const show = vals.split('|').includes(val);
+      f.hidden = !show;
+      if (!show) setInvalid(f, false);
+    });
+    document.getElementById('attend-warn').hidden = form.attend_in_person.value !== 'no';
+  }
+
+  /* ---------- deck ---------- */
+  function showDeck() {
+    const f = deckInput.files[0];
+    deckName.textContent = f ? `${f.name} · ${(f.size / 1048576).toFixed(1)} MB` : '';
+    validateField(document.getElementById('deck-field'));
+  }
+  deckInput.addEventListener('change', showDeck);
+  ['dragenter', 'dragover'].forEach(t => dropzone.addEventListener(t, e => { e.preventDefault(); dropzone.classList.add('drag'); }));
+  ['dragleave', 'drop'].forEach(t => dropzone.addEventListener(t, e => { e.preventDefault(); dropzone.classList.remove('drag'); }));
+  dropzone.addEventListener('drop', e => {
+    if (e.dataTransfer.files.length) { deckInput.files = e.dataTransfer.files; showDeck(); }
+  });
+
+  /* ---------- steps ---------- */
+  function show(i) {
+    current = i;
+    steps.forEach((s, k) => s.hidden = k !== i);
+    railItems.forEach((li, k) => { li.classList.toggle('current', k === i); li.classList.toggle('done', k < i); li.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+    bar.style.width = `${((i + 1) / steps.length) * 100}%`;
+    backBtn.hidden = i === 0;
+    nextBtn.hidden = i === steps.length - 1;
+    submitBtn.hidden = i !== steps.length - 1;
+    formError.classList.remove('show');
+    const top = document.getElementById('apply').getBoundingClientRect().top + window.scrollY - 70;
+    if (window.scrollY > top + 200) window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const h = steps[i].querySelector('h3'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+  }
+  nextBtn.addEventListener('click', () => { if (validateStep(current)) { saveDraft(); show(current + 1); } });
+  backBtn.addEventListener('click', () => show(current - 1));
+
+  /* ---------- draft ---------- */
+  function collect() {
+    const data = {};
+    [...form.elements].forEach(el => {
+      if (!el.name || el.type === 'file' || el.name === 'company_fax') return;
+      if (el.type === 'checkbox') { (data[el.name] ||= []); if (el.checked) data[el.name].push(el.value); }
+      else if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; }
+      else data[el.name] = el.value;
+    });
+    return data;
+  }
+  let saveTimer;
+  function saveDraft() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collect())); savedEl.textContent = 'Draft saved on this device'; } catch {}
+  }
+  form.addEventListener('input', () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 600); });
+  form.addEventListener('change', () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 300); });
+  function restoreDraft() {
+    let d; try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch {}
+    if (!d) return;
+    [...form.elements].forEach(el => {
+      if (!el.name || !(el.name in d) || el.type === 'file') return;
+      const v = d[el.name];
+      if (el.type === 'checkbox') el.checked = Array.isArray(v) && v.includes(el.value);
+      else if (el.type === 'radio') el.checked = v === el.value;
+      else el.value = v;
+    });
+    form.querySelectorAll('[data-maxwords]').forEach(updateCount);
+    form.querySelectorAll('[data-max]').forEach(g => g.dispatchEvent(new Event('change')));
+    savedEl.textContent = 'Draft restored from this device';
+  }
+
+  /* ---------- submit ---------- */
+  function fail(msg) {
+    formError.innerHTML = msg + ' If it keeps happening, email your deck and answers to <a href="mailto:katya@austinfoundersrc.com">katya@austinfoundersrc.com</a>.';
+    formError.classList.add('show');
+    submitBtn.disabled = false; submitBtn.textContent = 'Submit application';
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validateStep(current)) return;
+    for (let k = 0; k < steps.length - 1; k++) { if (!validateStep(k)) { show(k); validateStep(k); return; } }
+    formError.classList.remove('show');
+
+    // Quiet spam checks: a filled honeypot or an instant submit gets a fake success.
+    if (form.company_fax.value || Date.now() - openedAt < 15000) { finish(); return; }
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Submitting…';
+
+    const d = collect();
+    const file = deckInput.files[0];
+    const safe = file.name.replace(/[^a-z0-9._-]+/gi, '-').replace(/-+/g, '-').slice(-80) || 'deck.pdf';
+    const id = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random().toString(36).slice(2);
+    const deckPath = `applications/${id}/${safe.toLowerCase().endsWith('.pdf') ? safe : safe + '.pdf'}`;
+
+    try {
+      const up = await fetch(`${SUPABASE_URL}/storage/v1/object/pitch-decks/${deckPath}`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/pdf', 'x-upsert': 'false' },
+        body: file
+      });
+      if (!up.ok) { fail('We couldn\u2019t upload your deck. Check that it\u2019s a PDF under 10 MB and try again.'); return; }
+
+      const consents = {};
+      (d.consents || []).forEach(k => consents[k] = true);
+      const opt = v => (v && String(v).trim()) || null;
+      const row = {
+        first_name: d.first_name.trim(), last_name: d.last_name.trim(), email: d.email.trim(), phone: d.phone.trim(),
+        linkedin: d.linkedin.trim(), role: d.role.trim(), cofounders: opt(d.cofounders), backup_pitcher: opt(d.backup_pitcher),
+        attend_in_person: d.attend_in_person === 'yes', austin_based: d.austin_based,
+        austin_connection: d.austin_based === 'Austin area' ? null : opt(d.austin_connection),
+        work_authorization: d.work_authorization,
+        visa_type: d.work_authorization === 'Yes — on a visa' ? opt(d.visa_type) : null,
+        founders_full_time: d.founders_full_time,
+        company: d.company.trim(), website: d.website.trim(), one_liner: d.one_liner.trim(), category: d.category,
+        business_model: d.business_model, stage: d.stage, founded: d.founded, team_size: parseInt(d.team_size, 10),
+        problem: d.problem.trim(), solution: d.solution.trim(), why_now: d.why_now.trim(), competition: d.competition.trim(),
+        demo_link: opt(d.demo_link),
+        monthly_revenue: d.monthly_revenue, customers: d.customers.trim(), key_metric: d.key_metric.trim(),
+        profitability: d.profitability, gross_margin: opt(d.gross_margin), largest_customer_share: opt(d.largest_customer_share),
+        total_raised: d.total_raised, raising_now: d.raising_now,
+        raise_details: d.raising_now === 'No' ? null : opt(d.raise_details),
+        capital_fit: d.capital_fit || [],
+        why_you: d.why_you.trim(), impressive: d.impressive.trim(), prior_company: d.prior_company,
+        feedback_wanted: d.feedback_wanted || [], biggest_question: d.biggest_question.trim(), wants_intros: opt(d.wants_intros),
+        deck_path: deckPath, video_link: opt(d.video_link), judge_conflicts: d.judge_conflicts.trim(),
+        heard_from: opt(d.heard_from), frc_member: opt(d.frc_member), accessibility: opt(d.accessibility),
+        consents
+      };
+      const ins = await fetch(`${SUPABASE_URL}/rest/v1/pitch_applications`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify(row)
+      });
+      if (!ins.ok) { fail('Your deck uploaded, but we couldn\u2019t save your answers. Please try again.'); return; }
+      try { localStorage.removeItem(DRAFT_KEY); } catch {}
+      finish();
+    } catch (err) {
+      fail('We couldn\u2019t reach the server. Check your connection and try again.');
+    }
+  });
+
+  function finish() {
+    form.hidden = true;
+    document.querySelector('.progress').hidden = true;
+    railItems.forEach(li => { li.classList.remove('current'); li.classList.add('done'); });
+    const s = document.getElementById('success');
+    s.hidden = false; s.focus();
+    s.scrollIntoView({ block: 'center' });
+  }
+
+  restoreDraft();
+  applyConditions();
+  show(0);
+  window.scrollTo(0, 0);
+})();
+</script>
+</body>
+</html>
