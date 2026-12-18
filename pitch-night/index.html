@@ -210,6 +210,7 @@
   .form-error{display:none;margin-top:18px;border:1px solid var(--error);border-radius:12px;padding:14px 16px;color:var(--ink);font-size:.94rem;}
   .form-error.show{display:block;}
   .form-error a{border-bottom:1px solid var(--line-strong);}
+  #captcha{min-height:65px;}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
 
   .success{text-align:left;padding:10px 0;}
@@ -329,7 +330,7 @@
     <div style="margin-top:56px;">
       <div class="eyebrow" style="margin-bottom:22px;">How selection works</div>
       <div class="steps three">
-        <div class="step"><div class="k">01</div><div class="t">Apply by Jan 9</div><div class="b">Fill in the application below and upload your deck. It takes about 20 minutes.</div><div class="time">Closes 11:59 PM CT</div></div>
+        <div class="step"><div class="k">01</div><div class="t">Apply by Jan 9</div><div class="b">Three short steps plus your deck or a link to it. About 5 minutes.</div><div class="time">Closes 11:59 PM CT</div></div>
         <div class="step"><div class="k">02</div><div class="t">Panel review</div><div class="b">The judges read every application and choose a small group of founders to pitch.</div><div class="time">Jan 10 – 14</div></div>
         <div class="step"><div class="k">03</div><div class="t">Pitch on Jan 27</div><div class="b">Selected founders hear from us by email with the details and a deadline for final slides.</div><div class="time">By Jan 15</div></div>
       </div>
@@ -343,19 +344,17 @@
     <div class="sec-head">
       <div class="eyebrow">Application</div>
       <h2>Apply to pitch.</h2>
-      <p>Five short parts. Your answers save on this device as you go, so you can come back to finish. Judges don't sign NDAs, so please don't share anything confidential.</p>
+      <p>Three short steps. Share your deck as a PDF or a link, or answer three quick questions if you don't have one yet. Your answers save on this device as you go. Judges don't sign NDAs, so please don't share anything confidential.</p>
     </div>
 
     <div class="apply-shell">
       <aside class="rail" aria-label="Application progress">
         <ol id="rail">
           <li class="current"><span class="n">1</span><span class="lbl">About you</span></li>
-          <li><span class="n">2</span><span class="lbl">Eligibility</span></li>
-          <li><span class="n">3</span><span class="lbl">Your company</span></li>
-          <li><span class="n">4</span><span class="lbl">Traction &amp; capital</span></li>
-          <li><span class="n">5</span><span class="lbl">Founders &amp; your ask</span></li>
+          <li><span class="n">2</span><span class="lbl">Your company</span></li>
+          <li><span class="n">3</span><span class="lbl">Your ask</span></li>
         </ol>
-        <p class="meta">About 20 minutes.<br>Closes Saturday, January 9, 11:59 PM CT.<br>Questions? <a href="mailto:katya@austinfoundersrc.com" style="border-bottom:1px solid var(--line);">katya@austinfoundersrc.com</a></p>
+        <p class="meta">About 5 minutes with a deck.<br>Closes Saturday, January 9, 11:59 PM CT.<br>Questions? <a href="mailto:katya@austinfoundersrc.com" style="border-bottom:1px solid var(--line);">katya@austinfoundersrc.com</a></p>
       </aside>
 
       <div>
@@ -366,7 +365,7 @@
 
           <!-- STEP 1 -->
           <fieldset class="fstep" data-step="1" style="border:none;">
-            <div class="count">Step 1 of 5</div>
+            <div class="count">Step 1 of 3</div>
             <h3>About you</h3>
             <p class="intro">The founder we should contact. If you're selected, we'll use your phone only for event-day logistics.</p>
             <div class="grid2">
@@ -377,24 +376,7 @@
               <div class="field"><label for="linkedin">LinkedIn profile</label><input id="linkedin" name="linkedin" type="url" placeholder="https://linkedin.com/in/…" required><div class="err">Paste the full link to your LinkedIn profile.</div></div>
               <div class="field"><label for="role">Your role</label><input id="role" name="role" type="text" placeholder="Co-founder & CEO" required><div class="err">Tell us your role at the company.</div></div>
             </div>
-            <div class="field"><label for="cofounders">Co-founders <span class="opt">Optional</span></label><p class="help">Name, role and LinkedIn for each.</p><textarea id="cofounders" name="cofounders" rows="3"></textarea></div>
-            <div class="field"><label for="backup_pitcher">Backup pitcher <span class="opt">Optional</span></label><p class="help">If you can't make it on the night, who from your team would pitch instead?</p><input id="backup_pitcher" name="backup_pitcher" type="text"></div>
-          </fieldset>
-
-          <!-- STEP 2 -->
-          <fieldset class="fstep" data-step="2" style="border:none;" hidden>
-            <div class="count">Step 2 of 5</div>
-            <h3>Eligibility</h3>
-            <p class="intro">A few quick checks so we can plan the night.</p>
-            <div class="field" data-group="attend_in_person">
-              <div class="legend" id="lg-attend">Can you pitch in person at Gevity on Wednesday, January 27, from 5:30 to 8:30 PM?</div>
-              <div class="choices" role="radiogroup" aria-labelledby="lg-attend">
-                <label class="choice"><input type="radio" name="attend_in_person" value="yes" required><span>Yes</span></label>
-                <label class="choice"><input type="radio" name="attend_in_person" value="no"><span>No</span></label>
-              </div>
-              <div class="warn" id="attend-warn" hidden>Pitch Night is in person only, so we can't select remote pitches this time. You're still welcome to apply if a co-founder can pitch for you; add them as your backup pitcher in step 1.</div>
-              <div class="err">Choose one.</div>
-            </div>
+            <div class="field"><label for="cofounders">Co-founders <span class="opt">Optional</span></label><p class="help">Name and LinkedIn for each.</p><textarea id="cofounders" name="cofounders" rows="2"></textarea></div>
             <div class="field" data-group="austin_based">
               <div class="legend" id="lg-austin">Where is your company based?</div>
               <div class="choices" role="radiogroup" aria-labelledby="lg-austin">
@@ -406,7 +388,7 @@
             </div>
             <div class="field" data-show-if="austin_based=Elsewhere in Texas|Outside Texas" hidden>
               <label for="austin_connection">What's your connection to Austin?</label>
-              <textarea id="austin_connection" name="austin_connection" rows="3" data-req-when-shown></textarea>
+              <input id="austin_connection" name="austin_connection" type="text" data-req-when-shown>
               <div class="err">Tell us how you're connected to Austin.</div>
             </div>
             <div class="field">
@@ -425,31 +407,23 @@
               <label for="visa_type">Which visa? <span class="opt">Optional</span></label>
               <input id="visa_type" name="visa_type" type="text" placeholder="O-1, E-2, H-1B…">
             </div>
-            <div class="field" data-group="founders_full_time">
-              <div class="legend" id="lg-ft">Is every founder full-time on the company?</div>
-              <div class="choices" role="radiogroup" aria-labelledby="lg-ft">
-                <label class="choice"><input type="radio" name="founders_full_time" value="Yes, all founders" required><span>Yes, all founders</span></label>
-                <label class="choice"><input type="radio" name="founders_full_time" value="Not yet"><span>Not yet</span></label>
-              </div>
-              <div class="err">Choose one.</div>
-            </div>
           </fieldset>
 
-          <!-- STEP 3 -->
-          <fieldset class="fstep" data-step="3" style="border:none;" hidden>
-            <div class="count">Step 3 of 5</div>
+          <!-- STEP 2 -->
+          <fieldset class="fstep" data-step="2" style="border:none;" hidden>
+            <div class="count">Step 2 of 3</div>
             <h3>Your company</h3>
-            <p class="intro">Short and specific beats polished. Judges read every answer.</p>
+            <p class="intro">The basics, then your deck. Judges read every application.</p>
             <div class="grid2">
               <div class="field"><label for="company">Company name</label><input id="company" name="company" type="text" autocomplete="organization" required><div class="err">Enter your company name.</div></div>
               <div class="field"><label for="website">Website or product link</label><input id="website" name="website" type="url" placeholder="https://" required><div class="err">Enter a full link, starting with https://</div></div>
             </div>
             <div class="field">
-              <label for="one_liner">What you do, in one sentence</label>
-              <p class="help">15 words or fewer. Who it's for and what it does.</p>
-              <input id="one_liner" name="one_liner" type="text" data-maxwords="15" required>
+              <label for="one_liner">What does your company do?</label>
+              <p class="help">One sentence, 20 words or fewer. Who it's for and what it does.</p>
+              <input id="one_liner" name="one_liner" type="text" data-maxwords="20" required>
               <div class="wc"></div>
-              <div class="err">Write one sentence of 15 words or fewer.</div>
+              <div class="err">Write one sentence of 20 words or fewer.</div>
             </div>
             <div class="grid2">
               <div class="field">
@@ -461,14 +435,6 @@
                 <div class="err">Choose a category.</div>
               </div>
               <div class="field">
-                <label for="business_model">Business model</label>
-                <select id="business_model" name="business_model" required>
-                  <option value="">Choose one</option>
-                  <option>Subscription / SaaS</option><option>Usage or transaction fees</option><option>Marketplace take rate</option><option>Services</option><option>Product sales</option><option>Other</option>
-                </select>
-                <div class="err">Choose a business model.</div>
-              </div>
-              <div class="field">
                 <label for="stage">Stage</label>
                 <select id="stage" name="stage" required>
                   <option value="">Choose one</option>
@@ -476,22 +442,6 @@
                 </select>
                 <div class="err">Choose your stage.</div>
               </div>
-              <div class="field"><div class="legend" id="lg-founded">When did you start?</div><div class="pair" role="group" aria-labelledby="lg-founded"><select id="founded_month" name="founded_month" aria-label="Month started" required><option value="">Month</option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><select id="founded_year" name="founded_year" aria-label="Year started" required><option value="">Year</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option value="before-2000">Before 2000</option></select></div><div class="err">Choose the month and year you started.</div></div>
-              <div class="field"><label for="team_size">Full-time team, including founders</label><input id="team_size" name="team_size" type="number" min="1" inputmode="numeric" required><div class="err">Enter a number, 1 or more.</div></div>
-            </div>
-            <div class="field"><label for="problem">What problem do you solve, and for whom?</label><textarea id="problem" name="problem" data-maxwords="100" required></textarea><div class="wc"></div><div class="err">Answer in 100 words or fewer.</div></div>
-            <div class="field"><label for="solution">How does your product solve it?</label><textarea id="solution" name="solution" data-maxwords="100" required></textarea><div class="wc"></div><div class="err">Answer in 100 words or fewer.</div></div>
-            <div class="field"><label for="why_now">Why now?</label><p class="help">What changed that makes this possible or urgent today?</p><textarea id="why_now" name="why_now" data-maxwords="75" required></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
-            <div class="field"><label for="competition">Who else solves this, and why will you win?</label><textarea id="competition" name="competition" data-maxwords="100" required></textarea><div class="wc"></div><div class="err">Answer in 100 words or fewer.</div></div>
-            <div class="field"><label for="demo_link">Demo or product video <span class="opt">Optional, strongly encouraged</span></label><p class="help">A link to try the product, or a video of 2 minutes or less showing it working.</p><input id="demo_link" name="demo_link" type="url" placeholder="https://"><div class="err">Enter a full link, starting with https://</div></div>
-          </fieldset>
-
-          <!-- STEP 4 -->
-          <fieldset class="fstep" data-step="4" style="border:none;" hidden>
-            <div class="count">Step 4 of 5</div>
-            <h3>Traction &amp; capital</h3>
-            <p class="intro">Ranges are fine. Bootstrapped and profitable businesses score just as well as venture-backed ones.</p>
-            <div class="grid2">
               <div class="field">
                 <label for="monthly_revenue">Monthly revenue today</label>
                 <select id="monthly_revenue" name="monthly_revenue" required>
@@ -509,33 +459,6 @@
                 <div class="err">Choose a range.</div>
               </div>
             </div>
-            <div class="field"><label for="customers">Customers, pilots or signed LOIs</label><input id="customers" name="customers" type="text" placeholder="e.g. 14 paying customers, 3 pilots, 2 LOIs" required><div class="err">Tell us who's using or paying for it.</div></div>
-            <div class="field"><label for="key_metric">Your most important metric right now, and its value</label><input id="key_metric" name="key_metric" type="text" placeholder="e.g. 38% month-over-month revenue growth" required><div class="err">Share one metric and its value.</div></div>
-            <div class="field" data-group="profitability">
-              <div class="legend" id="lg-profit">Is the business profitable or cash-flow positive?</div>
-              <div class="choices" role="radiogroup" aria-labelledby="lg-profit">
-                <label class="choice"><input type="radio" name="profitability" value="Yes" required><span>Yes</span></label>
-                <label class="choice"><input type="radio" name="profitability" value="Break-even"><span>Break-even</span></label>
-                <label class="choice"><input type="radio" name="profitability" value="No"><span>No</span></label>
-              </div>
-              <div class="err">Choose one.</div>
-            </div>
-            <div class="grid2">
-              <div class="field">
-                <label for="gross_margin">Gross margin <span class="opt">Optional</span></label>
-                <select id="gross_margin" name="gross_margin">
-                  <option value="">Choose one</option>
-                  <option>Under 30%</option><option>30% – 60%</option><option>60% – 80%</option><option>Over 80%</option><option>Don't know yet</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="largest_customer_share">Largest customer's share of revenue <span class="opt">Optional</span></label>
-                <select id="largest_customer_share" name="largest_customer_share">
-                  <option value="">Choose one</option>
-                  <option>Under 10%</option><option>10% – 25%</option><option>25% – 50%</option><option>Over 50%</option><option>No revenue yet</option>
-                </select>
-              </div>
-            </div>
             <div class="field" data-group="raising_now">
               <div class="legend" id="lg-raise">Are you raising money?</div>
               <div class="choices" role="radiogroup" aria-labelledby="lg-raise">
@@ -545,44 +468,41 @@
               </div>
               <div class="err">Choose one.</div>
             </div>
-            <div class="field" data-show-if="raising_now=Yes, now|In the next 6 months" hidden>
-              <label for="raise_details">How much, and on what terms?</label>
-              <input id="raise_details" name="raise_details" type="text" placeholder="e.g. $750K on a post-money SAFE" data-req-when-shown>
-              <div class="err">Tell us the amount and the terms, even roughly.</div>
-            </div>
-            <div class="field" data-group="capital_fit" data-min="1">
-              <div class="legend" id="lg-cap">What kind of capital fits your business?</div>
-              <p class="help">Pick all that apply.</p>
-              <div class="choices" role="group" aria-labelledby="lg-cap">
-                <label class="choice"><input type="checkbox" name="capital_fit" value="Venture capital"><span>Venture capital</span></label>
-                <label class="choice"><input type="checkbox" name="capital_fit" value="Angels"><span>Angels</span></label>
-                <label class="choice"><input type="checkbox" name="capital_fit" value="Accelerator"><span>Accelerator</span></label>
-                <label class="choice"><input type="checkbox" name="capital_fit" value="Revenue-based or debt"><span>Revenue-based or debt</span></label>
-                <label class="choice"><input type="checkbox" name="capital_fit" value="None, staying bootstrapped"><span>None, staying bootstrapped</span></label>
-                <label class="choice"><input type="checkbox" name="capital_fit" value="Open to acquisition"><span>Open to acquisition</span></label>
-              </div>
-              <div class="err">Pick at least one.</div>
-            </div>
-          </fieldset>
 
-          <!-- STEP 5 -->
-          <fieldset class="fstep" data-step="5" style="border:none;" hidden>
-            <div class="count">Step 5 of 5</div>
-            <h3>Founders &amp; your ask</h3>
-            <p class="intro">Why you, what you want from the judges, and your deck.</p>
-            <div class="field"><label for="why_you">Why are you the right person to build this?</label><textarea id="why_you" name="why_you" data-maxwords="100" required></textarea><div class="wc"></div><div class="err">Answer in 100 words or fewer.</div></div>
-            <div class="field"><label for="impressive">Something impressive each founder has built or achieved</label><textarea id="impressive" name="impressive" data-maxwords="75" required></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
-            <div class="field" data-group="prior_company">
-              <div class="legend" id="lg-prior">Have you started a company before?</div>
-              <div class="choices" role="radiogroup" aria-labelledby="lg-prior">
-                <label class="choice"><input type="radio" name="prior_company" value="Yes, and exited" required><span>Yes, and exited</span></label>
-                <label class="choice"><input type="radio" name="prior_company" value="Yes, no exit"><span>Yes, no exit</span></label>
-                <label class="choice"><input type="radio" name="prior_company" value="No, this is my first"><span>No, this is my first</span></label>
+            <div class="group-title">Your deck</div>
+            <div class="field" data-group="deck_mode">
+              <div class="legend" id="lg-deck">How would you like to share it?</div>
+              <div class="choices" role="radiogroup" aria-labelledby="lg-deck">
+                <label class="choice"><input type="radio" name="deck_mode" value="upload" required><span>Upload a PDF</span></label>
+                <label class="choice"><input type="radio" name="deck_mode" value="link"><span>Share a link</span></label>
+                <label class="choice"><input type="radio" name="deck_mode" value="none"><span>No deck yet</span></label>
               </div>
               <div class="err">Choose one.</div>
             </div>
+            <div class="field" id="deck-field" data-show-if="deck_mode=upload" hidden>
+              <p class="help">PDF, up to 10 MB. You can send a final version later if you're selected.</p>
+              <label class="file" id="dropzone"><input type="file" id="deck" name="deck" accept="application/pdf,.pdf"><b>Choose a PDF</b> or drop it here<span class="fname" id="deck-name"></span></label>
+              <div class="err" id="deck-err">Upload your deck as a PDF up to 10 MB.</div>
+            </div>
+            <div class="field" data-show-if="deck_mode=link" hidden>
+              <label for="deck_url">Link to your deck</label>
+              <p class="help">DocSend, Google Drive, Pitch or similar. Make sure anyone with the link can open it.</p>
+              <input id="deck_url" name="deck_url" type="url" placeholder="https://" data-req-when-shown>
+              <div class="err">Paste the full link, starting with https://</div>
+            </div>
+            <div data-show-if="deck_mode=none" hidden>
+              <p class="help" style="margin:0 0 18px;">No problem. Answer these three instead, 75 words each.</p>
+              <div class="field"><label for="problem">What problem do you solve, and for whom?</label><textarea id="problem" name="problem" data-maxwords="75" data-req-when-shown></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
+              <div class="field"><label for="solution">How does your product solve it?</label><textarea id="solution" name="solution" data-maxwords="75" data-req-when-shown></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
+              <div class="field"><label for="traction">What traction do you have so far?</label><p class="help">Customers, pilots, waitlist, revenue: whatever shows people want it.</p><textarea id="traction" name="traction" data-maxwords="75" data-req-when-shown></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
+            </div>
+          </fieldset>
 
-            <div class="group-title">What you want from the judges</div>
+          <!-- STEP 3 -->
+          <fieldset class="fstep" data-step="3" style="border:none;" hidden>
+            <div class="count">Step 3 of 3</div>
+            <h3>Your ask</h3>
+            <p class="intro">You get 3 minutes on stage and 3 minutes of feedback. Tell the judges where to focus.</p>
             <div class="field" data-group="feedback_wanted" data-min="1" data-max="2">
               <div class="legend" id="lg-fb">Which feedback do you want most?</div>
               <p class="help">Pick up to 2.</p>
@@ -597,27 +517,16 @@
               </div>
               <div class="err">Pick 1 or 2.</div>
             </div>
-            <div class="field"><label for="biggest_question">Your biggest open question or risk right now</label><textarea id="biggest_question" name="biggest_question" data-maxwords="75" required></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
-            <div class="field" data-group="wants_intros">
-              <div class="legend" id="lg-intros">Want intros to investors or acquirers after the event? <span class="opt">Optional</span></div>
-              <div class="choices" role="radiogroup" aria-labelledby="lg-intros">
-                <label class="choice"><input type="radio" name="wants_intros" value="Yes"><span>Yes</span></label>
-                <label class="choice"><input type="radio" name="wants_intros" value="No"><span>No</span></label>
-              </div>
-            </div>
-
-            <div class="group-title">Materials</div>
-            <div class="field" id="deck-field">
-              <div class="legend">Pitch deck</div>
-              <p class="help">PDF, 10 slides or fewer, up to 10 MB. You can send a final version later if you're selected.</p>
-              <label class="file" id="dropzone"><input type="file" id="deck" name="deck" accept="application/pdf,.pdf"><b>Choose a PDF</b> or drop it here<span class="fname" id="deck-name"></span></label>
-              <div class="err" id="deck-err">Upload your deck as a PDF up to 10 MB.</div>
-            </div>
-            <div class="field"><label for="video_link">60-second pitch video <span class="opt">Optional</span></label><p class="help">A phone video is perfect. Loom, YouTube or Google Drive link.</p><input id="video_link" name="video_link" type="url" placeholder="https://"><div class="err">Enter a full link, starting with https://</div></div>
-
-            <div class="group-title">Last details</div>
+            <div class="field"><label for="biggest_question">Your biggest open question or risk right now</label><p class="help">The one thing you'd ask the judges if you had them for 10 minutes.</p><textarea id="biggest_question" name="biggest_question" data-maxwords="75" required></textarea><div class="wc"></div><div class="err">Answer in 75 words or fewer.</div></div>
             <div class="field"><label for="judge_conflicts">Do you know any of the judges personally, or does one of them have a stake in your company?</label><p class="help">Write "None" if not. A judge with a conflict sits out your score.</p><input id="judge_conflicts" name="judge_conflicts" type="text" required><div class="err">Write "None" if there's no connection.</div></div>
             <div class="grid2">
+              <div class="field" data-group="wants_intros">
+                <div class="legend" id="lg-intros">Want intros to investors after the event? <span class="opt">Optional</span></div>
+                <div class="choices" role="radiogroup" aria-labelledby="lg-intros">
+                  <label class="choice"><input type="radio" name="wants_intros" value="Yes"><span>Yes</span></label>
+                  <label class="choice"><input type="radio" name="wants_intros" value="No"><span>No</span></label>
+                </div>
+              </div>
               <div class="field">
                 <label for="heard_from">How did you hear about Pitch Night? <span class="opt">Optional</span></label>
                 <select id="heard_from" name="heard_from">
@@ -625,26 +534,20 @@
                   <option>Founders Running Club</option><option>Gevity</option><option>A judge</option><option>LinkedIn</option><option>A friend</option><option>Other</option>
                 </select>
               </div>
-              <div class="field" data-group="frc_member">
-                <div class="legend" id="lg-frc">Do you run with FRC Austin? <span class="opt">Optional</span></div>
-                <div class="choices" role="radiogroup" aria-labelledby="lg-frc">
-                  <label class="choice"><input type="radio" name="frc_member" value="Yes"><span>Yes</span></label>
-                  <label class="choice"><input type="radio" name="frc_member" value="Not yet"><span>Not yet</span></label>
-                </div>
-              </div>
             </div>
             <div class="field"><label for="accessibility">Anything we can do to make the night accessible for you? <span class="opt">Optional</span></label><input id="accessibility" name="accessibility" type="text"></div>
 
             <div class="field" data-group="consents" data-all>
               <div class="legend">Please confirm</div>
-              <label class="consent"><input type="checkbox" name="consents" value="in_person"><span>I can pitch in person at Gevity on January 27.</span></label>
-              <label class="consent"><input type="checkbox" name="consents" value="time_limit"><span>I'll keep to a hard 3-minute pitch. Slides stop at time.</span></label>
-              <label class="consent"><input type="checkbox" name="consents" value="no_nda"><span>I understand judges and organizers don't sign NDAs.</span></label>
-              <label class="consent"><input type="checkbox" name="consents" value="no_funding_guarantee"><span>I understand pitching doesn't imply or guarantee investment.</span></label>
-              <label class="consent"><input type="checkbox" name="consents" value="media"><span>I agree to be photographed and filmed on stage.</span></label>
-              <label class="consent"><input type="checkbox" name="consents" value="sharing"><span>My application may be shared with the judges, Gevity and Founders Running Club organizers.</span></label>
-              <label class="consent"><input type="checkbox" name="consents" value="accurate"><span>The information in this application is accurate.</span></label>
+              <label class="consent"><input type="checkbox" name="consents" value="in_person"><span>I, or a co-founder, can pitch in person at Gevity on January 27.</span></label>
+              <label class="consent"><input type="checkbox" name="consents" value="format"><span>I'll keep to a hard 3-minute pitch. Slides stop at time.</span></label>
+              <label class="consent"><input type="checkbox" name="consents" value="no_guarantee"><span>I understand judges and organizers don't sign NDAs, and pitching doesn't imply or guarantee investment.</span></label>
+              <label class="consent"><input type="checkbox" name="consents" value="sharing_media"><span>My application may be shared with the judges, Gevity and Founders Running Club organizers, and I agree to be photographed and filmed on stage.</span></label>
               <div class="err">Please confirm each item to submit.</div>
+            </div>
+            <div class="field" id="captcha-field" hidden>
+              <div id="captcha"></div>
+              <div class="err">Please complete the check above.</div>
             </div>
           </fieldset>
 
@@ -687,6 +590,8 @@
   const SUPABASE_KEY = 'sb_publishable_EXqSiKNbWzTtk9Oa22g00g_AxOv3yJ3'; // publishable: insert-only access, enforced by row-level security
   const DRAFT_KEY = 'frc-pitch-night-2027';
   const MAX_DECK = 10 * 1024 * 1024;
+  // Cloudflare Turnstile ("I'm not a robot"). Paste the site key here to switch it on.
+  const TURNSTILE_SITE_KEY = '';
   const openedAt = Date.now();
 
   const form = document.getElementById('app');
@@ -763,11 +668,6 @@
     const fields = [...steps[i].querySelectorAll('.field')].filter(f => !isHidden(f));
     let firstBad = null;
     fields.forEach(f => { if (!validateField(f) && !firstBad) firstBad = f; });
-    if (i === 1 && form.attend_in_person.value === 'no' && !form.backup_pitcher.value.trim()) {
-      const f = form.querySelector('[data-group="attend_in_person"]');
-      setInvalid(f, true, 'Pitch Night is in person only. Choose Yes, or add a backup pitcher in step 1.');
-      firstBad = firstBad || f;
-    }
     if (firstBad) {
       const focusable = firstBad.querySelector('input:not([type=hidden]),select,textarea');
       firstBad.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
@@ -822,7 +722,6 @@
       f.hidden = !show;
       if (!show) setInvalid(f, false);
     });
-    document.getElementById('attend-warn').hidden = form.attend_in_person.value !== 'no';
   }
 
   /* ---------- deck ---------- */
@@ -848,6 +747,7 @@
     nextBtn.hidden = i === steps.length - 1;
     submitBtn.hidden = i !== steps.length - 1;
     formError.classList.remove('show');
+    if (i === steps.length - 1) renderCaptcha();
     const h = steps[i].querySelector('h3'); h.setAttribute('tabindex', '-1');
     if (scroll) {
       requestAnimationFrame(() => {
@@ -899,10 +799,35 @@
     submitBtn.disabled = false; submitBtn.textContent = 'Submit application';
   }
 
+  /* ---------- "I'm not a robot" (Cloudflare Turnstile) ---------- */
+  let captchaToken = '';
+  let captchaId = null;
+  const captchaField = document.getElementById('captcha-field');
+  function renderCaptcha() {
+    if (!TURNSTILE_SITE_KEY || captchaId !== null) return;
+    captchaField.hidden = false;
+    const draw = () => {
+      if (!window.turnstile || captchaId !== null) return;
+      captchaId = window.turnstile.render('#captcha', {
+        sitekey: TURNSTILE_SITE_KEY, theme: 'dark',
+        callback: t => { captchaToken = t; setInvalid(captchaField, false); },
+        'expired-callback': () => { captchaToken = ''; },
+        'error-callback': () => { captchaToken = ''; }
+      });
+    };
+    if (window.turnstile) return draw();
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true; s.onload = draw;
+    document.head.appendChild(s);
+  }
+  function resetCaptcha() { if (captchaId !== null && window.turnstile) { window.turnstile.reset(captchaId); captchaToken = ''; } }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!validateStep(current)) return;
     for (let k = 0; k < steps.length - 1; k++) { if (!validateStep(k)) { show(k); validateStep(k); return; } }
+    if (TURNSTILE_SITE_KEY && !captchaToken) { setInvalid(captchaField, true); captchaField.scrollIntoView({ block: 'center' }); return; }
     formError.classList.remove('show');
 
     // Quiet spam checks: a filled honeypot or an instant submit gets a fake success.
@@ -912,54 +837,47 @@
     submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Submitting…';
 
     const d = collect();
-    const file = deckInput.files[0];
-    const safe = file.name.replace(/[^a-z0-9._-]+/gi, '-').replace(/-+/g, '-').slice(-80) || 'deck.pdf';
-    const id = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random().toString(36).slice(2);
-    const deckPath = `applications/${id}/${safe.toLowerCase().endsWith('.pdf') ? safe : safe + '.pdf'}`;
-
+    let deckPath = null;
     try {
-      const up = await fetch(`${SUPABASE_URL}/storage/v1/object/pitch-decks/${deckPath}`, {
-        method: 'POST',
-        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/pdf', 'x-upsert': 'false' },
-        body: file
-      });
-      if (!up.ok) { fail('We couldn\u2019t upload your deck. Check that it\u2019s a PDF under 10 MB and try again.'); return; }
+      if (d.deck_mode === 'upload') {
+        const file = deckInput.files[0];
+        const safe = file.name.replace(/[^a-z0-9._-]+/gi, '-').replace(/-+/g, '-').slice(-80) || 'deck.pdf';
+        const id = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random().toString(36).slice(2);
+        deckPath = `applications/${id}/${safe.toLowerCase().endsWith('.pdf') ? safe : safe + '.pdf'}`;
+        const up = await fetch(`${SUPABASE_URL}/storage/v1/object/pitch-decks/${deckPath}`, {
+          method: 'POST',
+          headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/pdf', 'x-upsert': 'false' },
+          body: file
+        });
+        if (!up.ok) { fail('We couldn\u2019t upload your deck. Check that it\u2019s a PDF under 10 MB and try again.'); return; }
+      }
 
       const consents = {};
       (d.consents || []).forEach(k => consents[k] = true);
-      const opt = v => (v && String(v).trim()) || null;
-      const row = {
-        first_name: d.first_name.trim(), last_name: d.last_name.trim(), email: d.email.trim(), phone: d.phone.trim(),
-        linkedin: d.linkedin.trim(), role: d.role.trim(), cofounders: opt(d.cofounders), backup_pitcher: opt(d.backup_pitcher),
-        attend_in_person: d.attend_in_person === 'yes', austin_based: d.austin_based,
-        austin_connection: d.austin_based === 'Austin area' ? null : opt(d.austin_connection),
-        work_authorization: d.work_authorization,
-        visa_type: d.work_authorization === 'Yes — on a visa' ? opt(d.visa_type) : null,
-        founders_full_time: d.founders_full_time,
-        company: d.company.trim(), website: d.website.trim(), one_liner: d.one_liner.trim(), category: d.category,
-        business_model: d.business_model, stage: d.stage, founded: d.founded_year === 'before-2000' ? 'before 2000' : `${d.founded_year}-${d.founded_month}`, team_size: parseInt(d.team_size, 10),
-        problem: d.problem.trim(), solution: d.solution.trim(), why_now: d.why_now.trim(), competition: d.competition.trim(),
-        demo_link: opt(d.demo_link),
-        monthly_revenue: d.monthly_revenue, customers: d.customers.trim(), key_metric: d.key_metric.trim(),
-        profitability: d.profitability, gross_margin: opt(d.gross_margin), largest_customer_share: opt(d.largest_customer_share),
-        total_raised: d.total_raised, raising_now: d.raising_now,
-        raise_details: d.raising_now === 'No' ? null : opt(d.raise_details),
-        capital_fit: d.capital_fit || [],
-        why_you: d.why_you.trim(), impressive: d.impressive.trim(), prior_company: d.prior_company,
-        feedback_wanted: d.feedback_wanted || [], biggest_question: d.biggest_question.trim(), wants_intros: opt(d.wants_intros),
-        deck_path: deckPath, video_link: opt(d.video_link), judge_conflicts: d.judge_conflicts.trim(),
-        heard_from: opt(d.heard_from), frc_member: opt(d.frc_member), accessibility: opt(d.accessibility),
+      const application = {
+        first_name: d.first_name, last_name: d.last_name, email: d.email, phone: d.phone,
+        linkedin: d.linkedin, role: d.role, cofounders: d.cofounders,
+        austin_based: d.austin_based, austin_connection: d.austin_based === 'Austin area' ? '' : d.austin_connection,
+        work_authorization: d.work_authorization, visa_type: d.work_authorization === 'Yes — on a visa' ? d.visa_type : '',
+        company: d.company, website: d.website, one_liner: d.one_liner, category: d.category, stage: d.stage,
+        monthly_revenue: d.monthly_revenue, total_raised: d.total_raised, raising_now: d.raising_now,
+        deck_mode: d.deck_mode, deck_path: deckPath, deck_url: d.deck_url,
+        problem: d.problem, solution: d.solution, traction: d.traction, 
+        feedback_wanted: d.feedback_wanted || [], biggest_question: d.biggest_question, judge_conflicts: d.judge_conflicts,
+        wants_intros: d.wants_intros, heard_from: d.heard_from, accessibility: d.accessibility,
         consents
       };
-      const ins = await fetch(`${SUPABASE_URL}/rest/v1/pitch_applications`, {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/submit-application`, {
         method: 'POST',
-        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify(row)
+        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ application, captcha_token: captchaToken })
       });
-      if (!ins.ok) { fail('Your deck uploaded, but we couldn\u2019t save your answers. Please try again.'); return; }
+      if (res.status === 403) { resetCaptcha(); fail('The \u201cI\u2019m not a robot\u201d check didn\u2019t go through. Please tick it again and resubmit.'); return; }
+      if (!res.ok) { resetCaptcha(); fail('We couldn\u2019t save your application. Please try again.'); return; }
       try { localStorage.removeItem(DRAFT_KEY); } catch {}
       finish();
     } catch (err) {
+      resetCaptcha();
       fail('We couldn\u2019t reach the server. Check your connection and try again.');
     }
   });

@@ -1,0 +1,117 @@
+// submit-application: saves a Pitch Night application.
+//
+// The page uploads the deck PDF (if any) straight to the private `pitch-decks`
+// bucket, then posts the answers here. This function checks the Cloudflare
+// Turnstile "I'm not a robot" token, keeps only known fields, confirms the
+// uploaded deck exists, and inserts the row with the project's secret key.
+// The public (anon) role cannot insert into pitch_applications directly.
+//
+// Secrets: TURNSTILE_SECRET_KEY (Supabase > Edge Functions > Secrets). While it
+// is unset the CAPTCHA check is skipped, so the form keeps working before the
+// Cloudflare keys exist. SUPABASE_URL and SUPABASE_SECRET_KEYS come from Supabase.
+// Deployed with verify_jwt = false (the page sends only the publishable key).
+
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const ALLOWED_ORIGINS = [
+  "https://www.austinfoundersrc.com",
+  "https://austinfoundersrc.com",
+  "http://127.0.0.1:8765",
+  "http://localhost:8765",
+];
+
+const FIELDS = [
+  "first_name", "last_name", "email", "phone", "linkedin", "role", "cofounders",
+  "austin_based", "austin_connection", "work_authorization", "visa_type",
+  "company", "website", "one_liner", "category", "stage", "monthly_revenue", "total_raised", "raising_now",
+  "deck_mode", "deck_path", "deck_url", "problem", "solution", "traction", "supporting_links",
+  "feedback_wanted", "biggest_question", "judge_conflicts", "wants_intros", "heard_from", "accessibility",
+  "consents",
+];
+const REQUIRED = ["first_name", "last_name", "email", "phone", "linkedin", "role", "austin_based", "work_authorization",
+  "company", "one_liner", "category", "stage", "monthly_revenue", "total_raised", "raising_now", "deck_mode",
+  "biggest_question", "judge_conflicts"];
+const CONSENTS = ["in_person", "format", "no_guarantee", "sharing_media"];
+const DECK_PATH_RE = /^applications\/[A-Za-z0-9-]{8,64}\/[A-Za-z0-9._-]{1,90}\.pdf$/i;
+
+function cors(origin: string | null): Record<string, string> {
+  return {
+    "Access-Control-Allow-Origin": origin && ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+    "Access-Control-Allow-Headers": "apikey, content-type, x-client-info, authorization",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    Vary: "Origin",
+  };
+}
+
+async function captchaOk(token: string, ip: string | null): Promise<boolean> {
+  const secret = Deno.env.get("TURNSTILE_SECRET_KEY");
+  if (!secret) return true; // not switched on yet
+  if (!token) return false;
+  const body = new FormData();
+  body.append("secret", secret);
+  body.append("response", token);
+  if (ip) body.append("remoteip", ip);
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+    const out = await res.json();
+    return out.success === true;
+  } catch {
+    return false;
+  }
+}
+
+Deno.serve(async (req) => {
+  const headers = { ...cors(req.headers.get("Origin")), "Content-Type": "application/json" };
+  const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers });
+  if (req.method === "OPTIONS") return new Response("ok", { headers });
+  if (req.method !== "POST") return reply(405, { error: "method_not_allowed" });
+
+  let body: Record<string, unknown>;
+  try { body = await req.json(); } catch { return reply(400, { error: "bad_json" }); }
+  const input = (body.application ?? {}) as Record<string, unknown>;
+
+  const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0].trim() || null;
+  if (!(await captchaOk(String(body.captcha_token ?? ""), ip))) return reply(403, { error: "captcha_failed" });
+
+  // Keep only known fields; trim text; empty strings become null.
+  const row: Record<string, unknown> = {};
+  for (const k of FIELDS) {
+    const v = input[k];
+    if (typeof v === "string") row[k] = v.trim() || null;
+    else if (Array.isArray(v)) row[k] = v.filter((x) => typeof x === "string").slice(0, 10);
+    else if (v && typeof v === "object" && k === "consents") row[k] = v;
+  }
+  const missing = REQUIRED.filter((k) => !row[k]);
+  const consents = (row.consents ?? {}) as Record<string, unknown>;
+  if (CONSENTS.some((c) => consents[c] !== true)) missing.push("consents");
+  const fb = (row.feedback_wanted as string[] | undefined) ?? [];
+  if (fb.length < 1 || fb.length > 2) missing.push("feedback_wanted");
+  if (missing.length) return reply(400, { error: "missing_fields", fields: missing });
+
+  row.consents = Object.fromEntries(CONSENTS.map((c) => [c, true]));
+  row.attend_in_person = true; // confirmed by the in_person consent
+  row.status = "new";
+
+  // Keep only the deck details that match the chosen way of sharing it.
+  if (row.deck_mode !== "upload") row.deck_path = null;
+  if (row.deck_mode !== "link") row.deck_url = null;
+  if (row.deck_mode !== "none") { row.problem = null; row.solution = null; row.traction = null; }
+
+  const secret = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, secret, { auth: { persistSession: false } });
+
+  if (row.deck_mode === "upload") {
+    const path = String(row.deck_path ?? "");
+    if (!DECK_PATH_RE.test(path)) return reply(400, { error: "missing_fields", fields: ["deck"] });
+    const slash = path.lastIndexOf("/");
+    const { data: found } = await db.storage.from("pitch-decks").list(path.slice(0, slash), { search: path.slice(slash + 1) });
+    if (!found || !found.some((f) => f.name === path.slice(slash + 1))) return reply(400, { error: "deck_not_found" });
+  }
+
+  const { error } = await db.from("pitch_applications").insert(row);
+  if (error) {
+    console.error("submit-application insert", error.code, error.message);
+    return reply(400, { error: "rejected" });
+  }
+  return reply(201, { ok: true });
+});
