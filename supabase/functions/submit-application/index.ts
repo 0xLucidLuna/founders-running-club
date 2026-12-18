@@ -6,9 +6,13 @@
 // uploaded deck exists, and inserts the row with the project's secret key.
 // The public (anon) role cannot insert into pitch_applications directly.
 //
-// Secrets: TURNSTILE_SECRET_KEY (Supabase > Edge Functions > Secrets). While it
-// is unset the CAPTCHA check is skipped, so the form keeps working before the
-// Cloudflare keys exist. SUPABASE_URL and SUPABASE_SECRET_KEYS come from Supabase.
+// Secrets (Supabase > Edge Functions > Secrets), each optional:
+//   TURNSTILE_SECRET_KEY  - while unset the CAPTCHA check is skipped, so the form
+//                           keeps working before the Cloudflare keys exist.
+//   RESEND_API_KEY        - while unset no confirmation email is sent.
+//   EMAIL_FROM            - sender, default "Katya at Founders Running Club <pitchnight@austinfoundersrc.com>".
+// The confirmation email never blocks a submission: if it fails, the application is still saved.
+// SUPABASE_URL and SUPABASE_SECRET_KEYS come from Supabase.
 // Deployed with verify_jwt = false (the page sends only the publishable key).
 
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -57,6 +61,69 @@ async function captchaOk(token: string, ip: string | null): Promise<boolean> {
     return out.success === true;
   } catch {
     return false;
+  }
+}
+
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+
+function confirmationEmail(firstName: string, company: string) {
+  const subject = "We got your Pitch Night application";
+  const text = `Hi ${firstName},
+
+Thank you so much for applying to pitch ${company} at Austin Founder Pitch Night! Your application is in.
+
+Here's what happens next:
+- Applications close Saturday, January 9 at 11:59 PM CT.
+- Our judges review every application January 10 - 14.
+- Selected founders hear from us by email by January 15, with the run of show and a deadline for final slides.
+
+Pitch Night is Wednesday, January 27 at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.
+
+In the meantime, come run with us on Saturday. It's the best way to meet the people who'll be in the room: https://luma.com/kyucmljf
+
+If anything changes or you have a question, just reply to this email.
+
+Thank you and good luck!
+Katya
+Founders Running Club - Austin
+`;
+  const f = esc(firstName), c = esc(company);
+  const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a;max-width:560px;">
+<p>Hi ${f},</p>
+<p>Thank you so much for applying to pitch <strong>${c}</strong> at Austin Founder Pitch Night! Your application is in.</p>
+<p style="margin-bottom:6px;">Here's what happens next:</p>
+<ul style="margin-top:0;padding-left:20px;">
+<li>Applications close <strong>Saturday, January 9</strong> at 11:59 PM CT.</li>
+<li>Our judges review every application January 10 - 14.</li>
+<li>Selected founders hear from us by email <strong>by January 15</strong>, with the run of show and a deadline for final slides.</li>
+</ul>
+<p>Pitch Night is <strong>Wednesday, January 27</strong> at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.</p>
+<p>In the meantime, <a href="https://luma.com/kyucmljf" style="color:#1a1a1a;">come run with us on Saturday</a>. It's the best way to meet the people who'll be in the room.</p>
+<p>If anything changes or you have a question, just reply to this email.</p>
+<p>Thank you and good luck!<br>Katya<br><span style="color:#666;">Founders Running Club - Austin</span></p>
+</div>`;
+  return { subject, text, html };
+}
+
+async function sendConfirmation(to: string, firstName: string, company: string) {
+  const key = Deno.env.get("RESEND_API_KEY");
+  if (!key) return; // not switched on yet
+  const { subject, text, html } = confirmationEmail(firstName, company);
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: Deno.env.get("EMAIL_FROM") || "Katya at Founders Running Club <pitchnight@austinfoundersrc.com>",
+        to: [to],
+        reply_to: "katya@austinfoundersrc.com",
+        subject, text, html,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error("submit-application email", res.status, (await res.text()).slice(0, 300));
+  } catch (e) {
+    console.error("submit-application email", String(e));
   }
 }
 
@@ -113,5 +180,6 @@ Deno.serve(async (req) => {
     console.error("submit-application insert", error.code, error.message);
     return reply(400, { error: "rejected" });
   }
+  await sendConfirmation(String(row.email), String(row.first_name), String(row.company));
   return reply(201, { ok: true });
 });
