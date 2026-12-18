@@ -71,6 +71,14 @@
   .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;}
   .deadline{font-size:.9rem;color:var(--ink-dim);}
   .deadline b{color:var(--ink);}
+  .timeline{display:flex;list-style:none;margin:40px 0 0;padding:0;max-width:660px;}
+  .timeline li{flex:1;position:relative;padding:24px 12px 0 0;}
+  .timeline li::before{content:"";position:absolute;top:4px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ink);}
+  .timeline li::after{content:"";position:absolute;top:9px;left:18px;right:6px;height:2px;background:var(--line);}
+  .timeline li:last-child::after{display:none;}
+  .timeline .what{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);}
+  .timeline .when{font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,2.6vw,1.6rem);letter-spacing:-.01em;margin-top:4px;}
+  .timeline .day{font-size:.86rem;color:var(--ink-dim);}
   .reveal{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;}
   @keyframes rise{to{opacity:1;transform:none;}}
   .d1{animation-delay:.05s;}.d2{animation-delay:.16s;}.d3{animation-delay:.28s;}.d4{animation-delay:.4s;}
@@ -254,8 +262,12 @@
     <p class="lede reveal d3">A small group of Austin founders will pitch to people who have <b>built, backed and sold companies</b>, then get live feedback in front of a room of founders, operators and investors. Co-hosted by <b>Founders Running Club Austin</b> and <b>Gevity</b>.</p>
     <div class="cta-row reveal d4">
       <a class="btn" href="#apply">Apply to pitch →</a>
-      <span class="deadline">Applications close <b>Friday, January 15</b></span>
     </div>
+    <ol class="timeline reveal d4" aria-label="Timeline">
+      <li><div class="what">Apply by</div><div class="when">Jan 15</div><div class="day">Friday, 11:59 PM CT</div></li>
+      <li><div class="what">Hear back</div><div class="when">Jan 21</div><div class="day">Thursday, by email</div></li>
+      <li><div class="what">Pitch</div><div class="when">Jan 27</div><div class="day">Wednesday at Gevity</div></li>
+    </ol>
   </div>
 </section>
 
@@ -330,9 +342,9 @@
     <div style="margin-top:56px;">
       <div class="eyebrow" style="margin-bottom:22px;">How selection works</div>
       <div class="steps three">
-        <div class="step"><div class="k">01</div><div class="t">Apply by Jan 15</div><div class="b">Three short steps plus your deck or a link to it. About 5 minutes.</div><div class="time">Closes 11:59 PM CT</div></div>
-        <div class="step"><div class="k">02</div><div class="t">Panel review</div><div class="b">The judges read every application and choose a small group of founders to pitch.</div><div class="time">By Jan 20</div></div>
-        <div class="step"><div class="k">03</div><div class="t">Pitch on Jan 27</div><div class="b">Every applicant hears from us by email on January 21. Selected founders get the run of show and a deadline for final slides.</div><div class="time">Jan 21</div></div>
+        <div class="step"><div class="k">01</div><div class="t">Apply by Jan 15</div><div class="b">Three short steps plus your deck or a link to it. About 5 minutes.</div><div class="time">Fri, Jan 15 · 11:59 PM CT</div></div>
+        <div class="step"><div class="k">02</div><div class="t">Hear back on Jan 21</div><div class="b">The judges review every application by January 20. Every applicant hears from us by email on January 21.</div><div class="time">Thu, Jan 21</div></div>
+        <div class="step"><div class="k">03</div><div class="t">Pitch on Jan 27</div><div class="b">Selected founders get the run of show and a deadline for final slides, then pitch at Gevity.</div><div class="time">Wed, Jan 27 · 5:30 PM</div></div>
       </div>
     </div>
   </div>
