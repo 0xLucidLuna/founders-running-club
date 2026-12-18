@@ -68,18 +68,22 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 function confirmationEmail(firstName: string, company: string) {
   const subject = "We got your Pitch Night application";
+  const tour = "https://www.livegevity.co/member-application";
+  const run = "https://luma.com/kyucmljf";
   const text = `Hi ${firstName},
 
 Thank you so much for applying to pitch ${company} at Austin Founder Pitch Night! Your application is in.
 
 Here's what happens next:
-- Applications close Saturday, January 9 at 11:59 PM CT.
-- Our judges review every application January 10 - 14.
-- Selected founders hear from us by email by January 15, with the run of show and a deadline for final slides.
+- Applications close Friday, January 15 at 11:59 PM CT.
+- Our judges review every application by Wednesday, January 20.
+- On January 20, we'll email you to let you know if you're pitching on January 27, with the run of show and a deadline for final slides.
 
 Pitch Night is Wednesday, January 27 at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.
 
-In the meantime, come run with us on Saturday. It's the best way to meet the people who'll be in the room: https://luma.com/kyucmljf
+Want to see the space before Pitch Night? Gevity is Austin's private members club for people building ambitious things: focused workspace with call pods and meeting rooms, a full gym with sauna and cold plunge, and founder roundtables with people who get what you're building. Schedule a free tour: ${tour}
+
+In the meantime, come run with us on Saturday. It's the best way to meet the people who'll be in the room: ${run}
 
 If anything changes or you have a question, just reply to this email.
 
@@ -93,12 +97,17 @@ Founders Running Club - Austin
 <p>Thank you so much for applying to pitch <strong>${c}</strong> at Austin Founder Pitch Night! Your application is in.</p>
 <p style="margin-bottom:6px;">Here's what happens next:</p>
 <ul style="margin-top:0;padding-left:20px;">
-<li>Applications close <strong>Saturday, January 9</strong> at 11:59 PM CT.</li>
-<li>Our judges review every application January 10 - 14.</li>
-<li>Selected founders hear from us by email <strong>by January 15</strong>, with the run of show and a deadline for final slides.</li>
+<li>Applications close <strong>Friday, January 15</strong> at 11:59 PM CT.</li>
+<li>Our judges review every application by <strong>Wednesday, January 20</strong>.</li>
+<li>On <strong>January 20</strong>, we'll email you to let you know if you're pitching on January 27, with the run of show and a deadline for final slides.</li>
 </ul>
 <p>Pitch Night is <strong>Wednesday, January 27</strong> at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.</p>
-<p>In the meantime, <a href="https://luma.com/kyucmljf" style="color:#1a1a1a;">come run with us on Saturday</a>. It's the best way to meet the people who'll be in the room.</p>
+<div style="background:#f4f4f2;border-radius:10px;padding:16px 18px;margin:20px 0;">
+<p style="margin:0 0 8px;"><strong>Want to see the space before Pitch Night?</strong></p>
+<p style="margin:0 0 12px;">Gevity is Austin's private members club for people building ambitious things: focused workspace with call pods and meeting rooms, a full gym with sauna and cold plunge, and founder roundtables with people who get what you're building.</p>
+<p style="margin:0;"><a href="${tour}" style="display:inline-block;background:#1a1a1a;color:#ffffff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;">Schedule a free tour of Gevity</a></p>
+</div>
+<p>In the meantime, <a href="${run}" style="color:#1a1a1a;">come run with us on Saturday</a>. It's the best way to meet the people who'll be in the room.</p>
 <p>If anything changes or you have a question, just reply to this email.</p>
 <p>Thank you and good luck!<br>Katya<br><span style="color:#666;">Founders Running Club - Austin</span></p>
 </div>`;
