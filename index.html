@@ -241,8 +241,8 @@
 <body>
 
 <!-- ============ NAV ============ -->
-<a class="announce" href="/pitch-night/">
-  <b>Austin Founder Pitch Night</b> with Gevity, Wed Jan 27. Applications close Jan 15.<span class="go">Apply to pitch →</span>
+<a class="announce" id="pn-bar" href="/pitch-night/">
+  <b>Austin Founder Pitch Night</b> with Gevity, Wed Jan 27. <span id="pn-bar-msg">Applications close Jan 15.</span><span class="go" id="pn-bar-go">Apply to pitch →</span>
 </a>
 
 <header class="nav">
@@ -292,8 +292,8 @@
         <p>Not pitching? Come for the room: founders, angels, VCs and operators from across Austin, plus food and drinks.</p>
       </div>
       <div class="cta-row">
-        <a class="btn" href="/pitch-night/">Apply to pitch →</a>
-        <a class="btn ghost" href="https://luma.com/gevity-nsrp" target="_blank" rel="noopener">RSVP to attend</a>
+        <a class="btn" id="pn-apply" href="/pitch-night/">Apply to pitch →</a>
+        <a class="btn ghost" id="pn-rsvp" href="https://luma.com/gevity-nsrp" target="_blank" rel="noopener">RSVP to attend</a>
       </div>
     </div>
     <div class="pn-card">
@@ -301,7 +301,7 @@
       <div class="pn-row"><div class="k">Where</div><div class="v">Gevity<span>104 E Highland Mall Blvd, Austin</span></div></div>
       <div class="pn-row"><div class="k">Format</div><div class="v">3 minutes to pitch<span>then 3 minutes of feedback from the judges</span></div></div>
       <div class="pn-row"><div class="k">Judges</div><div class="v">Oksana Malysheva, Sputnik ATX<span>Sergei Rudakov · Connor Tomkies</span></div></div>
-      <div class="pn-row"><div class="k">Apply by</div><div class="v">Friday, January 15<span>Every applicant hears from us on January 21</span></div></div>
+      <div class="pn-row" id="pn-deadline"><div class="k">Apply by</div><div class="v">Friday, January 15<span>Every applicant hears from us on January 21</span></div></div>
     </div>
   </div>
 </section>
@@ -629,5 +629,24 @@
   </div>
 </footer>
 
+<script>
+// Pitch Night applications close Friday, January 15, 2027 at 11:59 PM Central (CST = UTC-6).
+// After that, point visitors to RSVP instead of applying. ?preview=closed shows it early.
+(() => {
+  const closed = Date.now() >= Date.parse('2027-01-16T06:00:00Z') || new URLSearchParams(location.search).get('preview') === 'closed';
+  if (!closed) return;
+  const luma = 'https://luma.com/gevity-nsrp';
+  const bar = document.getElementById('pn-bar');
+  bar.href = luma; bar.target = '_blank'; bar.rel = 'noopener';
+  document.getElementById('pn-bar-msg').textContent = 'Applications are closed.';
+  document.getElementById('pn-bar-go').textContent = 'RSVP to attend \u2192';
+  document.getElementById('pn-apply').remove();
+  const rsvp = document.getElementById('pn-rsvp');
+  rsvp.classList.remove('ghost'); rsvp.textContent = 'RSVP to attend \u2192';
+  const row = document.getElementById('pn-deadline');
+  row.querySelector('.k').textContent = 'Applications';
+  row.querySelector('.v').innerHTML = 'Closed on January 15<span>Applicants hear from us on January 21</span>';
+})();
+</script>
 </body>
 </html>

@@ -36,6 +36,8 @@ const REQUIRED = ["first_name", "last_name", "email", "phone", "linkedin", "role
   "company", "one_liner", "category", "stage", "monthly_revenue", "total_raised", "raising_now", "deck_mode",
   "biggest_question", "judge_conflicts"];
 const CONSENTS = ["in_person", "format", "no_guarantee", "sharing_media"];
+// Applications close Friday, January 15, 2027 at 11:59 PM Central (CST = UTC-6).
+const CLOSES_AT = Date.parse("2027-01-16T06:00:00Z");
 const DECK_PATH_RE = /^applications\/[A-Za-z0-9-]{8,64}\/[A-Za-z0-9._-]{1,90}\.pdf$/i;
 
 function cors(origin: string | null): Record<string, string> {
@@ -81,7 +83,7 @@ Here's what happens next:
 
 Pitch Night is Wednesday, January 27 at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.
 
-Want to meet more founders before then? Join us for a Saturday morning run (${run}) or apply to join Gevity, our co-host (${gevity}).
+Want to meet more founders before then? Join us for the next Saturday morning run/walk and coffee (${run}), or apply to join Gevity, a wellness-driven coworking space for ambitious builders (${gevity}).
 
 If anything changes or you have a question, just reply to this email.
 
@@ -100,7 +102,7 @@ Founders Running Club - Austin
 <li>On <strong>Thursday, January 21</strong>, we'll email you to let you know if you're pitching on January 27, with the run of show and a deadline for final slides.</li>
 </ul>
 <p>Pitch Night is <strong>Wednesday, January 27</strong> at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.</p>
-<p>Want to meet more founders before then? Join us for a <a href="${run}" style="color:#1a1a1a;">Saturday morning run</a> or <a href="${gevity}" style="color:#1a1a1a;">apply to join Gevity</a>, our co-host.</p>
+<p>Want to meet more founders before then? Join us for the <a href="${run}" style="color:#1a1a1a;">next Saturday morning run/walk and coffee</a>, or <a href="${gevity}" style="color:#1a1a1a;">apply to join Gevity</a>, a wellness-driven coworking space for ambitious builders.</p>
 <p>If anything changes or you have a question, just reply to this email.</p>
 <p>Thank you and good luck!<br>Katya<br><span style="color:#666;">Founders Running Club - Austin</span></p>
 </div>`;
@@ -134,6 +136,7 @@ Deno.serve(async (req) => {
   const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers });
   if (req.method === "OPTIONS") return new Response("ok", { headers });
   if (req.method !== "POST") return reply(405, { error: "method_not_allowed" });
+  if (Date.now() >= CLOSES_AT) return reply(410, { error: "closed" });
 
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return reply(400, { error: "bad_json" }); }

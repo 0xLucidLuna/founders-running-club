@@ -225,6 +225,7 @@
   .success h3{font-family:var(--display);font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:700;letter-spacing:-.02em;}
   .success p{color:var(--ink-dim);margin-top:14px;max-width:560px;}
   .success .cta-row{margin-top:28px;}
+  .apply-shell.is-closed{display:block;}
   .spinner{width:16px;height:16px;border:2px solid rgba(8,8,8,.25);border-top-color:#080808;border-radius:50%;animation:spin .7s linear infinite;}
   @keyframes spin{to{transform:rotate(360deg);}}
 
@@ -574,6 +575,17 @@
           </div>
         </form>
 
+        <div class="success" id="closed" hidden tabindex="-1">
+          <div class="eyebrow">Applications closed</div>
+          <h3 style="margin-top:14px;">Applications for January 27 are closed.</h3>
+          <p>Thank you so much to everyone who applied! If you applied, you'll hear from us by email on January 21.</p>
+          <p>Want to pitch at the next Pitch Night? Let us know, and we'll email you as soon as applications open.</p>
+          <div class="cta-row">
+            <a class="btn" href="mailto:katya@austinfoundersrc.com?subject=Next%20Pitch%20Night">Apply for the next one →</a>
+            <a class="btn ghost" href="https://luma.com/gevity-nsrp" target="_blank" rel="noopener">RSVP to attend Jan 27</a>
+          </div>
+        </div>
+
         <div class="success" id="success" hidden tabindex="-1">
           <div class="eyebrow">Application received</div>
           <h3 style="margin-top:14px;">Thank you. You're in the running.</h3>
@@ -599,6 +611,23 @@
 
 <script>
 (() => {
+  // Applications close Friday, January 15, 2027 at 11:59 PM Central (CST = UTC-6).
+  // The server refuses late applications too; ?preview=closed shows the closed page early.
+  const CLOSES_AT = Date.parse('2027-01-16T06:00:00Z');
+  const isClosed = () => Date.now() >= CLOSES_AT || new URLSearchParams(location.search).get('preview') === 'closed';
+  function setClosed() {
+    document.querySelectorAll('a.btn[href="#apply"]').forEach(a => { a.textContent = 'Apply for the next one \u2192'; });
+    const first = document.querySelector('.timeline li .what');
+    if (first) first.textContent = 'Applications closed';
+    document.querySelector('#apply .sec-head').hidden = true;
+    document.querySelector('.apply-shell').classList.add('is-closed');
+    ['rail', 'app', 'success'].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = true; });
+    const rail = document.querySelector('.apply-shell .rail'); if (rail) rail.hidden = true;
+    const bar = document.querySelector('.progress'); if (bar) bar.hidden = true;
+    document.getElementById('closed').hidden = false;
+  }
+  if (isClosed()) { setClosed(); return; }
+
   const SUPABASE_URL = 'https://zcbabuqehslbyqnzlnde.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_EXqSiKNbWzTtk9Oa22g00g_AxOv3yJ3'; // publishable: insert-only access, enforced by row-level security
   const DRAFT_KEY = 'frc-pitch-night-2027';
@@ -842,6 +871,7 @@
     for (let k = 0; k < steps.length - 1; k++) { if (!validateStep(k)) { show(k); validateStep(k); return; } }
     if (TURNSTILE_SITE_KEY && !captchaToken) { setInvalid(captchaField, true); captchaField.scrollIntoView({ block: 'center' }); return; }
     formError.classList.remove('show');
+    if (isClosed()) { setClosed(); document.getElementById('closed').scrollIntoView({ block: 'center' }); return; }
 
     // Quiet spam checks: a filled honeypot or an instant submit gets a fake success.
     if (form.company_fax.value || Date.now() - openedAt < 15000) { finish(); return; }
@@ -885,6 +915,7 @@
         headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ application, captcha_token: captchaToken })
       });
+      if (res.status === 410) { setClosed(); document.getElementById('closed').scrollIntoView({ block: 'center' }); return; }
       if (res.status === 403) { resetCaptcha(); fail('The \u201cI\u2019m not a robot\u201d check didn\u2019t go through. Please tick it again and resubmit.'); return; }
       if (!res.ok) { resetCaptcha(); fail('We couldn\u2019t save your application. Please try again.'); return; }
       try { localStorage.removeItem(DRAFT_KEY); } catch {}
