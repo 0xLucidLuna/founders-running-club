@@ -72,16 +72,18 @@ function confirmationEmail(firstName: string, company: string) {
   const subject = "We got your Pitch Night application";
   const gevity = "https://www.livegevity.co/member-application";
   const run = "https://luma.com/kyucmljf";
+  const event = "https://luma.com/gevity-nsrp";
   const text = `Hi ${firstName},
 
-Thank you so much for applying to pitch ${company} at Austin Founder Pitch Night! Your application is in.
+Thank you so much for applying to pitch ${company} at the Austin Founder Pitch Night!
+Your application is in.
 
 Here's what happens next:
 - Applications close Friday, January 15 at 11:59 PM CT.
 - Our judges review every application by Wednesday, January 20.
 - On Thursday, January 21, we'll email you to let you know if you're pitching on January 27, with the run of show and a deadline for final slides.
 
-Pitch Night is Wednesday, January 27 at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.
+Pitch Night is Wednesday, January 27 at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges. Learn more about the event and the schedule on Luma: ${event}
 
 Want to meet more founders before then? Join us for the next Saturday morning run/walk and coffee (${run}), or apply to join Gevity, a wellness-driven coworking space for ambitious builders (${gevity}).
 
@@ -94,14 +96,14 @@ Founders Running Club - Austin
   const f = esc(firstName), c = esc(company);
   const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a;max-width:560px;">
 <p>Hi ${f},</p>
-<p>Thank you so much for applying to pitch <strong>${c}</strong> at Austin Founder Pitch Night! Your application is in.</p>
+<p>Thank you so much for applying to pitch <strong>${c}</strong> at the Austin Founder Pitch Night!<br>Your application is in.</p>
 <p style="margin-bottom:6px;">Here's what happens next:</p>
 <ul style="margin-top:0;padding-left:20px;">
 <li>Applications close <strong>Friday, January 15</strong> at 11:59 PM CT.</li>
 <li>Our judges review every application by <strong>Wednesday, January 20</strong>.</li>
 <li>On <strong>Thursday, January 21</strong>, we'll email you to let you know if you're pitching on January 27, with the run of show and a deadline for final slides.</li>
 </ul>
-<p>Pitch Night is <strong>Wednesday, January 27</strong> at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges.</p>
+<p>Pitch Night is <strong>Wednesday, January 27</strong> at Gevity in Austin: 3 minutes to pitch, then 3 minutes of feedback from the judges. <a href="${event}" style="color:#1a1a1a;">Learn more about the event and the schedule on Luma</a>.</p>
 <p>Want to meet more founders before then? Join us for the <a href="${run}" style="color:#1a1a1a;">next Saturday morning run/walk and coffee</a>, or <a href="${gevity}" style="color:#1a1a1a;">apply to join Gevity</a>, a wellness-driven coworking space for ambitious builders.</p>
 <p>If anything changes or you have a question, just reply to this email.</p>
 <p>Thank you and good luck!<br>Katya<br><span style="color:#666;">Founders Running Club - Austin</span></p>
